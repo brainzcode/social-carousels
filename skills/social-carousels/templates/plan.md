@@ -8,13 +8,13 @@ Who it is for (the persona, in one line) and where it goes.
 **Its own system:** the header, type voice, highlight device, recurring object, swipe cue and closing call to action
 this carousel uses, none of them reused from an earlier carousel (see `references/method.md`, "One system per carousel").
 
+**Slides:** how many, and why that number. Any count works, from a single image up (`references/method.md`, "How
+many slides"). One row per slide.
+
 | # | Picture | Words | Ground | Text, contrast |
 |---|---|---|---|---|
 | 1 | | | | |
 | 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
 
 Contrast for flat grounds comes from `contrast.mjs`; text on pictures is measured against the picture's own pixels with
 `text-contrast.mjs`.

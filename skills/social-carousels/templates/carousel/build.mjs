@@ -1,5 +1,7 @@
 // A starter carousel: five slides drawn in code, no pictures needed. Replace every word and choose this carousel's own
 // visual system (references/method.md) before showing it to anyone; the starter only proves the pipeline works.
+// Five is only the starter's count: keep as many slides as the post needs (a single image is fine) by deleting entries
+// from `slides` or adding more. Every script works the same for one slide or twenty.
 // Build: node build.mjs   then render a storyboard: node <skill>/scripts/render.mjs . preview
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

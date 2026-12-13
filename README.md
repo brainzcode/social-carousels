@@ -1,8 +1,12 @@
 # social-carousels
 
-An agent skill that makes social media carousels for a brand: it plans the story, designs five slides in a visual
-system made for that carousel, checks them by measurement, and, once you approve the storyboard, exports a file for
-every platform with the words to post.
+An agent skill that makes social media carousels and single post images for a brand: it plans the story, designs as
+many slides as the post needs in a visual system made for that post, checks them by measurement, and, once you approve
+the storyboard, exports a file for every platform with the words to post.
+
+**Any number of slides.** Ask for a single image, two slides, five or fifteen. Five is only the default when you don't
+say. The posting notes say where each platform's limit applies: X takes four pictures a post, a Pinterest carousel pin
+two to five.
 
 Works in **Claude Code**, **Codex** and **OpenCode**, and any agent that reads `SKILL.md` skills.
 Home page, install guide and more examples: **[bintelbot.com/skills/social-carousels](https://bintelbot.com/skills/social-carousels)**

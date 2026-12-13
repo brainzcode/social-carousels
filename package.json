@@ -1,6 +1,6 @@
 {
   "name": "social-carousels",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An agent skill that makes social media carousels for a brand, checks them, and exports every platform's format with captions and alt text. Works in Claude Code, Codex and OpenCode.",
   "keywords": [
     "agent-skill",

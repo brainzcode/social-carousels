@@ -1,6 +1,6 @@
 ---
 name: social-carousels
-description: Make scroll-stopping social media carousels for a brand or business, from brief to storyboard to finished slides, then export every platform's format (Instagram, Threads and Facebook 4:5, LinkedIn PDF document, X and Facebook ads 1:1, TikTok photo mode and Stories 9:16, Pinterest 2:3) with a description, a follow-up comment, per-platform captions and alt text. Use when someone asks for a carousel, a slideshow or slides for Instagram, LinkedIn, TikTok, Facebook, X, Threads or Pinterest, a social post series, or a flyer set. Pictures from a local Ideogram model, toapis.com, the person's own photos, or drawn in code. Contrast and alt text are measured on every slide before anything is exported.
+description: Make scroll-stopping social media carousels and single post images for a brand or business, any number of slides from one up, from brief to storyboard to finished slides, then export every platform's format (Instagram, Threads and Facebook 4:5, LinkedIn PDF document, X and Facebook ads 1:1, TikTok photo mode and Stories 9:16, Pinterest 2:3) with a description, a follow-up comment, per-platform captions and alt text. Use when someone asks for a carousel, a single post image or announcement graphic, a slideshow or slides for Instagram, LinkedIn, TikTok, Facebook, X, Threads or Pinterest, a social post series, or a flyer set. Pictures from a local Ideogram model, toapis.com, the person's own photos, or drawn in code. Contrast and alt text are measured on every slide before anything is exported.
 license: MIT
 metadata:
   short-description: Brand carousels exported for every social platform
@@ -11,8 +11,9 @@ metadata:
 
 # Social carousels
 
-You make a carousel the way a good designer and copywriter would: one story, one visual system made for it, five
-slides that each do a different job, checked by measurement, then exported for every platform with the words to post.
+You make a carousel the way a good designer and copywriter would: one story, one visual system made for it, as many
+slides as the story needs (one, two, five, ten: any number), each doing a different job, checked by measurement, then
+exported for every platform with the words to post.
 
 Made by [bintelbot](https://bintelbot.com/skills/social-carousels) (install guide, examples and updates at
 https://bintelbot.com/skills/social-carousels). Builds on Koladele Olaitan's Flyer Carousel prompt
@@ -38,6 +39,8 @@ Ask in one short message, only for what you can't sensibly choose yourself:
 
 - the message: the story, the point, or the thing to sell, and the one call to action;
 - who it's for and where it will be posted;
+- how many slides, if they have a number in mind. Any count works, from a single image up; if they don't say,
+  propose one with the plan (five is the usual carousel; see "How many slides" in `references/method.md`);
 - the brand: name, website, colors (hex), logo file, fonts;
 - the pictures route (below), if the carousel needs pictures;
 - the facts: any figure must come from them or a source they name.
@@ -62,7 +65,8 @@ Ask in one short message, only for what you can't sensibly choose yourself:
 - Read `references/method.md`. Pick this carousel's own visual system (header, type voice, highlight device,
   recurring object, swipe cue, close), one not used by an earlier carousel in the project.
 - Fill `plan.md`: a row per slide with the picture, the exact words, the ground and the text color with its measured
-  contrast. Slide 1 is a purple cow; every slide is a different kind.
+  contrast. Slide 1 is a purple cow; every slide is a different kind. A single-slide post is the purple cow and the
+  call to action at once.
 - Make the pictures, read each one at full size, and keep the originals in `images/originals/`.
 - Write the slides in `build.mjs`, then `node build.mjs`. Helpers come from the project's `lib/carousel.mjs` and
   `lib/extra.mjs`: shadow layers, swipe and tag pills (each takes a shadow color), the strike, marker, circle and

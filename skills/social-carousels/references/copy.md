@@ -50,14 +50,14 @@ Write each in `posting.md` (`templates/posting.md` has the sections):
 
 | Platform | Files | Caption |
 |---|---|---|
-| Instagram | `4x5-1080x1350/`, all slides | the description as written |
+| Instagram | `4x5-1080x1350/`, all slides (one slide posts as a single image) | the description as written |
 | Facebook | feed `4x5-1080x1350/`; carousel ads `1x1-1080x1080/` | two or three sentences and the link |
-| LinkedIn | `linkedin-<name>.pdf` as a document post | a document title, then a plainer, professional version with the link |
-| X | `1x1-1080x1080/`: slides 1 to 4 in the post, the last in a reply | a post line and a reply line with the link |
+| LinkedIn | `linkedin-<name>.pdf` as a document post; a single slide posts as an image from `4x5-1080x1350/` | a document title (not for a single image), then a plainer, professional version with the link |
+| X | `1x1-1080x1080/`: up to four slides in the post; any more in replies, four per reply | a post line, and a reply line with the link when there are replies |
 | Threads | `4x5-1080x1350/` | one or two lines |
 | TikTok photo mode | `9x16-1080x1920/` | one lowercase line and 3 to 5 tags |
 | Stories, WhatsApp Status | `9x16-1080x1920/` | which slides to post (usually 1, a middle one, and the last) and where the link sticker goes |
-| Pinterest | `2x3-1000x1500/`, all slides as one carousel pin (or slide 1 alone as a standard pin) | a title, a searchable description and the link |
+| Pinterest | `2x3-1000x1500/`: 2 to 5 slides as one carousel pin, or slide 1 alone as a standard pin | a title, a searchable description and the link |
 
 ## Alt text
 

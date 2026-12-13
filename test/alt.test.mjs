@@ -39,3 +39,12 @@ test('a carousel can skip its own furniture in an "Alt skip" section', () => {
   const md = `${posting(['Text: Cup still empty.'])}\n## Alt skip\n\n- 6:30 / 7:00\n`;
   assert.equal(missingPhrases(html, md).length, 0);
 });
+
+test('any number of slides: one slide, and seven, each checked against its own line', () => {
+  assert.equal(missingPhrases(page(['<h2>Out now.</h2>']), posting(['A poster. Text: Out now.'])).length, 0);
+  const seven = Array.from({ length: 7 }, (_, i) => `<h2>Step ${i + 1} done.</h2>`);
+  const alts = seven.map((_, i) => `A card. Text: Step ${i + 1} done.`);
+  assert.equal(missingPhrases(page(seven), posting(alts)).length, 0);
+  alts[6] = 'A card. Text: Step done.';
+  assert.deepEqual(missingPhrases(page(seven), posting(alts)).map(m => m.phrase), ['Step 7 done.']);
+});

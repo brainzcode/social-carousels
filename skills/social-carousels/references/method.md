@@ -20,7 +20,23 @@ routes, contrast against picture pixels, and a file for every platform.
   slide may drop the footer when its call to action already shows the website.
 - **Small furniture:** the library's swipe pill, footer lockup, top-bar address and Example badge are 26 to 28 px,
   about 21 px in the 1:1 version. Raise them (CSS in `build.mjs`) if X or Facebook ads matter.
-- **Count:** five slides is the default. More only when each extra slide earns its place.
+- **Count:** any number, from a single image up. See "How many slides" below.
+
+## How many slides
+
+Any number. Choose it from the story and say why in `plan.md`; the scripts work the same for one slide or twenty.
+
+- **One:** a single post image. It has to stop the scroll and carry the offer at once: the purple-cow line, the call
+  to action and the website on one slide, with no swipe cue. It posts as a plain image, not a carousel: on LinkedIn
+  post the 4:5 PNG rather than the one-page PDF, and on Pinterest it is a standard pin.
+- **Two:** the hook, then the close.
+- **Three to five:** the usual carousel. Five is the default when the person names no number.
+- **More:** when each extra slide earns its place; a list, steps or a story with more beats.
+
+What each platform takes in one post (checked December 2026): X 4 pictures (more go in replies, four per reply);
+Pinterest's carousel pin 2 to 5 (otherwise post slide 1 as a standard pin); Instagram and Threads up to 20, though
+scheduling tools that post through Instagram's API stop at 10; TikTok photo mode up to 35. LinkedIn's document post takes
+the whole set. Note in `posting.md` where a longer set is split or trimmed.
 
 ## Slide 1 is a purple cow
 
