@@ -1,0 +1,9 @@
+{
+  "groupings": [
+    {
+      "title": "Made by bintelbot",
+      "description": "Social media carousels and single post images for Claude Code, Codex and OpenCode. Install guide and 16 examples: https://bintelbot.com/skills/social-carousels",
+      "skills": ["social-carousels"]
+    }
+  ]
+}
