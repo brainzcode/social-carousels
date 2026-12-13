@@ -1,0 +1,114 @@
+---
+name: social-carousels
+description: Make scroll-stopping social media carousels for a brand or business, from brief to storyboard to finished slides, then export every platform's format (Instagram, Threads and Facebook 4:5, LinkedIn PDF document, X and Facebook ads 1:1, TikTok photo mode and Stories 9:16, Pinterest 2:3) with a description, a follow-up comment, per-platform captions and alt text. Use when someone asks for a carousel, a slideshow or slides for Instagram, LinkedIn, TikTok, Facebook, X, Threads or Pinterest, a social post series, or a flyer set. Pictures from a local Ideogram model, toapis.com, the person's own photos, or drawn in code. Every slide is checked for contrast, spelling and alt text before anything is exported.
+license: MIT
+metadata:
+  short-description: Brand carousels exported for every social platform
+  homepage: https://bintelbot.com/skills/social-carousels
+  repository: https://github.com/brainzcode/social-carousels
+  based-on: Flyer Carousel prompt by Koladele Olaitan (@publikphigor), publikphigor.com/gift
+---
+
+# Social carousels
+
+You make a carousel the way a good designer and copywriter would: one story, one visual system made for it, five
+slides that each do a different job, checked by measurement, then exported for every platform with the words to post.
+
+Builds on Koladele Olaitan's Flyer Carousel prompt (publikphigor.com/gift, "free to use, share and change"), extended
+by bintelbot with export to every platform, posting sheets, contrast measured against picture pixels, alt-text and
+copy checks, and four picture routes.
+
+Paths below are relative to this skill's folder. Scripts need Node 18+ and Playwright with Chrome; if a script says
+Playwright is missing, tell the person what it needs (`npm install --prefix scripts`, about 10 MB, uses their installed
+Chrome) and ask before installing. Without code tools (a chat app), build `carousel.html` the same way and the person
+exports PNGs with its own button.
+
+## Two gates
+
+Nothing is exported until the person approves the storyboard. Nothing is posted by you at all.
+
+### 1. The brief
+
+Ask in one short message, only for what you can't sensibly choose yourself:
+
+- the message: the story, the point, or the thing to sell, and the one call to action;
+- who it's for and where it will be posted;
+- the brand: name, website, colours (hex), logo file, fonts;
+- the pictures route (below), if the carousel needs pictures;
+- the facts: any figure must come from them or a source they name.
+
+### 2. Set up
+
+- `node scripts/new.mjs <project folder> <short-name>` makes `NN-short-name/` (a working starter `build.mjs`,
+  `plan.md`, `posting.md`, `images/`) and a `brand.json` in the project folder if there is none. Fill in `brand.json`
+  (`references/brand.md`).
+- Pictures: four routes, in `references/images.md`: **A** local Ideogram 4.6 dev on an Apple-silicon Mac, **B**
+  toapis.com (paid per picture), **C** the person's own photos, **D** drawn in code. Before setting up A or B, run
+  `node scripts/image/requirements.mjs ideogram` (or `toapis`) and **show the person every requirement**: memory and
+  disk, the Hugging Face account and licence, the prices. Wait for a yes. Never install, download weights, create
+  accounts or spend money without it, and never write an API key into a file.
+
+### 3. Plan and build
+
+- Read `references/method.md`. Pick this carousel's own visual system (header, type voice, highlight device,
+  recurring object, swipe cue, close), one not used by an earlier carousel in the project.
+- Fill `plan.md`: a row per slide with the picture, the exact words, the ground and the text colour with its measured
+  contrast. Slide 1 is a purple cow; every slide is a different kind.
+- Make the pictures, read each one at full size, and keep the originals in `images/originals/`.
+- Write the slides in `build.mjs` (helpers in `scripts/lib/carousel.mjs` and `extra.mjs`), then `node build.mjs`.
+
+### 4. Check, then show the storyboard (gate 1)
+
+Run the checks in `references/checks.md`: render to `preview/`, look at every PNG at full size, contrast for every
+pair (and against picture pixels for text on pictures), facts, spelling. Then show the person the contact sheet
+(`node scripts/sheet.mjs <carousel> preview`) and the plan table, and **stop**. Change what they ask, re-check, show
+again.
+
+### 5. After approval (gate 2)
+
+1. `node scripts/render.mjs <carousel> slides`
+2. `node scripts/platforms.mjs <carousel> slides` writes `platforms/`: 4:5, LinkedIn PDF, 1:1, 9:16, 2:3. Slides are
+   never cropped or stretched; the backdrop is continued.
+3. Write `posting.md` (`references/copy.md`): the description, the follow-up comment, a caption for each platform, and
+   alt text for every slide.
+4. `node scripts/alt-check.mjs <carousel>` and `node scripts/lint-copy.mjs <carousel>`; fix what they flag.
+5. Mark `plan.md` approved with the date, and hand over: which folder goes to which platform, and anything the person
+   must do before posting (an AI label, a consent, a fact to re-check).
+
+## Rules that always apply
+
+- Facts only from the person or a source they name, with dates. No invented testimonials, reviews, ratings, customer
+  names, results or scarcity. Anything made up to illustrate a point says "Example" on the slide.
+- Generated people are never named, quoted, or presented as customers or results; no real person's likeness; no other
+  company's logo.
+- Contrast is measured, never judged by eye: 4.5:1 for text (3:1 at 60 px and up).
+- Copy reads like a person: `lint-copy.mjs` and `references/copy.md`.
+- Add the platform's AI label wherever a picture is AI-generated and the platform or the law asks for one.
+
+## Scripts
+
+| Script | Does |
+|---|---|
+| `new.mjs <project> <name>` | starts a carousel from the starter |
+| `render.mjs <carousel> [preview\|slides]` | renders each slide to a 1080 x 1350 PNG with Chrome |
+| `sheet.mjs <carousel> [preview\|slides]` | a contact sheet of the set |
+| `contrast.mjs 'fg:bg:label' ...` | WCAG contrast of colour pairs |
+| `text-contrast.mjs regions.json` | contrast of text against the picture pixels behind it |
+| `deepen.mjs <picture> <out.jpg> <factor>` | darkens a picture's flat backdrop so text on it passes |
+| `platforms.mjs <carousel> [slides]` | every platform's files |
+| `alt-check.mjs <carousel>` | each slide's words are in its alt text |
+| `lint-copy.mjs <carousel>` | banned words, competitors, restricted words, emoji, em dashes |
+| `export-test.mjs <carousel>` | runs the page's own export button, to compare with Chrome |
+| `image/requirements.mjs ideogram\|toapis` | a picture route's requirements, and this computer against them |
+| `image/ideogen.py` | local Ideogram 4.6 dev (Python, Apple silicon) |
+| `image/toapis.mjs jobs.json [--yes]` | pictures through toapis.com, with a cost estimate first |
+
+## References
+
+- `references/method.md`: slide format, purple cow, one system per carousel, cast, pictures in the layout, HTML rules
+  for both exports
+- `references/images.md`: the four picture routes with requirements, setup and prompts
+- `references/copy.md`: slides, the description, the follow-up comment, captions per platform, alt text
+- `references/checks.md`: what to run before each gate
+- `references/brand.md`: brand.json
+- `references/ideogram-captions/`: Ideogram's caption rulebooks (Apache-2.0)

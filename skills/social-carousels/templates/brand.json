@@ -1,0 +1,23 @@
+{
+  "name": "Brand name",
+  "website": "example.com",
+  "logo": "",
+  "colors": {
+    "ink": "#111111",
+    "paper": "#FFFFFF",
+    "accent": "#FF5436",
+    "accentInk": "#111111",
+    "shadow": "#111111"
+  },
+  "fonts": [],
+  "display": "",
+  "serif": "",
+  "copy": {
+    "language": "en-US",
+    "banned": [],
+    "competitors": [],
+    "restricted": [],
+    "allowEmoji": false
+  },
+  "alt": { "skip": [] }
+}

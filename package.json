@@ -1,0 +1,48 @@
+{
+  "name": "social-carousels",
+  "version": "1.0.0",
+  "description": "An agent skill that makes social media carousels for a brand, checks them, and exports every platform's format with captions and alt text. Works in Claude Code, Codex and OpenCode.",
+  "keywords": [
+    "agent-skill",
+    "skills",
+    "claude-code",
+    "codex",
+    "opencode",
+    "carousel",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "social-media"
+  ],
+  "homepage": "https://bintelbot.com/skills/social-carousels",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brainzcode/social-carousels.git"
+  },
+  "bugs": {
+    "url": "https://github.com/brainzcode/social-carousels/issues"
+  },
+  "license": "MIT",
+  "author": "bintelbot (https://bintelbot.com)",
+  "type": "module",
+  "bin": {
+    "social-carousels": "cli/install.mjs"
+  },
+  "files": [
+    "skills/",
+    ".claude-plugin/",
+    "cli/",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "playwright-core": "^1.64.1"
+  },
+  "scripts": {
+    "test": "node --test test/"
+  }
+}

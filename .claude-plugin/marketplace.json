@@ -1,0 +1,12 @@
+{
+  "name": "bintelbot",
+  "owner": { "name": "bintelbot", "url": "https://bintelbot.com" },
+  "description": "Agent skills from bintelbot.",
+  "plugins": [
+    {
+      "name": "social-carousels",
+      "source": "./",
+      "description": "Make social media carousels for a brand, check them, and export every platform's format with captions and alt text."
+    }
+  ]
+}

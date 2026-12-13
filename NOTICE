@@ -1,0 +1,24 @@
+social-carousels
+Copyright (c) 2026 bintelbot. MIT licence (LICENSE).
+
+Based on the Flyer Carousel prompt by Koladele Olaitan (@publikphigor), from his free AI design kit
+"Two prompts I design with" (https://www.publikphigor.com/gift, https://x.com/publikphigor), which he released as
+"Free to use, share and change". This skill rewrites and extends that method; it is not endorsed by him.
+
+skills/social-carousels/references/ideogram-captions/ contains Ideogram's magic-prompt system prompts
+(text_to_image_v1.txt, image_to_image_v1.txt) from https://github.com/ideogram-oss/ideogram4.6 at commit 8d4685de,
+Copyright Ideogram, Inc., licensed under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0). Each file carries a header naming its source and the one change made
+to how it is used.
+
+skills/social-carousels/scripts/image/ideogen.py adapts the weight loader of mflux (https://github.com/mflux-community/mflux,
+via the felix-ab/mflux fork, MIT licence).
+
+The line icons in skills/social-carousels/scripts/lib/carousel.mjs (ICON) and the glyph in the bintelbot mark are drawn in
+the style of, and partly adapted from, Lucide Icons (https://lucide.dev), ISC License,
+Copyright (c) 2026 Lucide Icons and Contributors:
+
+  Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby
+  granted, provided that the above copyright notice and this permission notice appear in all copies.
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL
+  IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS.

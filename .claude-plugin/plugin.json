@@ -1,0 +1,26 @@
+{
+  "name": "social-carousels",
+  "description": "Make social media carousels for a brand, check them, and export every platform's format with captions and alt text.",
+  "author": {
+    "name": "bintelbot",
+    "url": "https://bintelbot.com"
+  },
+  "homepage": "https://bintelbot.com/skills/social-carousels",
+  "repository": "https://github.com/brainzcode/social-carousels",
+  "license": "MIT",
+  "keywords": [
+    "carousel",
+    "instagram",
+    "linkedin",
+    "tiktok",
+    "social-media"
+  ],
+  "network": {
+    "hosts": [
+      "cdnjs.cloudflare.com",
+      "api.toapis.com",
+      "huggingface.co",
+      "github.com"
+    ]
+  }
+}
