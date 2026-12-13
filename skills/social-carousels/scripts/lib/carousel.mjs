@@ -9,11 +9,34 @@
 // - numbered lists are written out ("1.") rather than <ol> markers; no writing-mode, mix-blend-mode, backdrop-filter,
 //   filter: blur or clip-path on text.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { join, dirname, resolve } from 'node:path';
+import { join, dirname, resolve, relative, isAbsolute, sep } from 'node:path';
 
-const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', svg: 'image/svg+xml',
-  woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf' };
-export const dataUrl = file => `data:${MIME[file.split('.').pop().toLowerCase()] ?? 'application/octet-stream'};base64,${readFileSync(file).toString('base64')}`;
+const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'image/webp', gif: 'image/gif',
+  svg: 'image/svg+xml', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf' };
+
+// What goes into the page as it is, and what doesn't: arguments named html, css, style, extra and markHtml are markup
+// written in build.mjs and are used as written. Plain text from a brief, a brand file or anywhere else goes through
+// esc(), as the brand's name and website, slide captions and the page note do here.
+export const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Only image and font files are read into a page, so a path in brand.json or a build can't pull in anything else.
+export const dataUrl = file => {
+  const mime = MIME[String(file).split('.').pop().toLowerCase()];
+  if (!mime) throw new Error(`${file}: not an image or font file (${Object.keys(MIME).join(', ')})`);
+  return `data:${mime};base64,${readFileSync(file).toString('base64')}`;
+};
+
+// A file named in brand.json (logo, fonts) or by a build (images) must sit inside its folder: no absolute paths and
+// no climbing out with "..".
+export function within(base, rel, what) {
+  const r = relative(resolve(base), resolve(base, String(rel)));
+  if (!r || r === '..' || r.startsWith('..' + sep) || isAbsolute(r)) throw new Error(`${what} "${rel}" must be a file inside ${base}`);
+  return resolve(base, String(rel));
+}
+
+// Brand values that end up inside style attributes and CSS are checked, so a stray quote or bracket can't break out.
+const COLOR = /^(#[0-9a-f]{3,8}|[a-z]+|(rgb|hsl)a?\([\d\s.,%\/a-z+-]*\))$/i;
+const FONT_NAME = /^[^"'\\<>;{}]+$/, FONT_VALUE = /^[\w .%-]+$/;
 
 // An SVG file as a data URL whose root element states width and height (from its viewBox when it has none).
 export function svgWithSize(file) {
@@ -62,27 +85,32 @@ export function brandKit(dir) {
   const file = findBrand(dir), base = dirname(file);
   const brand = JSON.parse(readFileSync(file, 'utf8'));
   const C = { ink: '#111111', paper: '#FFFFFF', accent: '#FF5436', accentInk: '#111111', shadow: '#111111', ...brand.colors };
-  const logoFile = brand.logo ? join(base, brand.logo) : null;
+  for (const [key, value] of Object.entries(C)) {
+    if (!COLOR.test(String(value))) throw new Error(`brand.json colors.${key}: "${value}" is not a CSS color (use hex, like #FF5436)`);
+  }
+  const logoFile = brand.logo ? within(base, brand.logo, 'brand.json logo') : null;
   // An SVG logo with only a viewBox has no intrinsic size, and the export button then draws a zoomed-in corner of it,
   // so its own width and height are written in from the viewBox.
   const logoUrl = logoFile && existsSync(logoFile) ? (/\.svg$/i.test(logoFile) ? svgWithSize(logoFile) : dataUrl(logoFile)) : null;
   const logoAspect = logoUrl ? imageAspect(logoFile) : 1;
-  const initial = (brand.name ?? '?').trim()[0]?.toUpperCase() ?? '?';
+  const initial = esc((brand.name ?? '?').trim()[0]?.toUpperCase() ?? '?');
   // The mark: the brand's own logo file, or a monogram square when there is none.
   // A logo is an <img> at the lockup's height and its own width (read from the file), so a wordmark stays legible and
   // both exports draw it the same (the export button mishandles object-fit and SVG backgrounds).
   const mark = (size, square = C.accent, glyph = C.accentInk) => logoUrl
     ? `<img src="${logoUrl}" width="${Math.round(size * Math.min(5, logoAspect))}" height="${size}" alt="" style="display:block">`
-    : `<svg viewBox="0 0 34 34" width="${size}" height="${size}" aria-hidden="true"><rect width="34" height="34" rx="8" fill="${square}"/><text x="17" y="24" text-anchor="middle" font-family="${brand.display || 'Arial'}" font-weight="700" font-size="20" fill="${glyph}">${initial}</text></svg>`;
-  const top = (color, square, glyph) => `<div class="top" style="color:${color}"><span class="brand"><span class="m">${mark(44, square, glyph)}</span>${brand.name}</span><span class="url">${brand.website ?? ''}</span></div>`;
+    : `<svg viewBox="0 0 34 34" width="${size}" height="${size}" aria-hidden="true"><rect width="34" height="34" rx="8" fill="${square}"/><text x="17" y="24" text-anchor="middle" font-family="${esc(brand.display || 'Arial')}" font-weight="700" font-size="20" fill="${glyph}">${initial}</text></svg>`;
+  const top = (color, square, glyph) => `<div class="top" style="color:${color}"><span class="brand"><span class="m">${mark(44, square, glyph)}</span>${esc(brand.name)}</span><span class="url">${esc(brand.website)}</span></div>`;
   const fontCss = (brand.fonts ?? []).map(f => {
-    const p = join(base, f.file);
+    if (!FONT_NAME.test(String(f.family))) throw new Error(`brand.json font family "${f.family}": letters, numbers and spaces only`);
+    for (const v of [f.weight, f.style]) if (v != null && !FONT_VALUE.test(String(v))) throw new Error(`brand.json font value "${v}" is not a CSS font weight or style`);
+    const p = within(base, f.file, 'brand.json font file');
     if (!existsSync(p)) { console.warn(`font file missing: ${p} (falls back to system fonts)`); return ''; }
     return `@font-face { font-family: "${f.family}"; src: url("${dataUrl(p)}"); font-weight: ${f.weight ?? '400 700'}; font-style: ${f.style ?? 'normal'}; }`;
   }).join('\n');
   const groundsFile = join(dir, 'images', 'grounds.json');
   const grounds = existsSync(groundsFile) ? JSON.parse(readFileSync(groundsFile, 'utf8')) : {};
-  const img = name => dataUrl(join(dir, 'images', name));
+  const img = name => dataUrl(within(join(dir, 'images'), name, 'image'));
   return { brand, C, mark, top, fontCss, grounds, img };
 }
 
@@ -196,7 +224,9 @@ async function exportSlide(slide, i) {
   const name = \`\${String(i + 1).padStart(2, '0')}-\${slide.dataset.name || 'slide'}.png\`;
   const out = document.getElementById('out');
   const box = document.createElement('div');
-  box.innerHTML = \`<img alt="\${name}" src="\${url}"><a href="\${url}" download="\${name}">\${name}</a>\`;
+  const pic = document.createElement('img'); pic.alt = name; pic.src = url;
+  const link = document.createElement('a'); link.href = url; link.download = name; link.textContent = name;
+  box.append(pic, link);
   out.appendChild(box);
   try { const a = document.createElement('a'); a.href = url; a.download = name; a.click(); } catch (e) {}
 }
@@ -209,9 +239,12 @@ document.getElementById('all').addEventListener('click', async (e) => {
 });
 </script>`;
 
-// slides: [{ name, cap, html }] where html starts with <div class="slide" ...>.
+// slides: [{ name, cap, html }] where html starts with <div class="slide" ...>. The name becomes the PNG's file name, so
+// it is letters, numbers, hyphens and underscores; the title, note and caption are plain text and are escaped.
 export function writePage(dir, { title, note = '', slides, css }) {
-  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  for (const s of slides) {
+    if (!/^[A-Za-z0-9][A-Za-z0-9_-]{0,60}$/.test(String(s.name))) throw new Error(`slide name "${s.name}": use letters, numbers and hyphens (it becomes the PNG's file name)`);
+  }
   const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -222,10 +255,10 @@ export function writePage(dir, { title, note = '', slides, css }) {
 </head>
 <body>
 <h1>${esc(title)}</h1>
-<p class="page-note">${note}</p>
+<p class="page-note">${esc(note)}</p>
 <div class="bar-top"><button id="all">Export all slides as PNG</button></div>
 <div class="board">
-${slides.map((s, i) => `<figure style="margin:0"><div class="cell">${s.html.replace('<div class="slide"', `<div class="slide" data-name="${s.name}"`)}</div><figcaption class="cap">${i + 1}. ${s.cap}</figcaption></figure>`).join('\n')}
+${slides.map((s, i) => `<figure style="margin:0"><div class="cell">${s.html.replace('<div class="slide"', () => `<div class="slide" data-name="${s.name}"`)}</div><figcaption class="cap">${i + 1}. ${esc(s.cap)}</figcaption></figure>`).join('\n')}
 </div>
 <div id="out"></div>
 ${exportScript}

@@ -107,6 +107,10 @@ tools). These break the second path, so don't use them:
   `clip-path` on text, `writing-mode` (rotate a span instead), `object-fit` (use a background image with
   `background-size`, `crop()` in `extra.mjs`).
 - An `<svg>` positioned directly (wrap it in a positioned `div`).
+
+Slide `html`, `css` and the `style` and `extra` arguments are markup and go in as written. Text that comes from
+anywhere else (a pasted review, a spreadsheet, a web page) goes through `esc()` from `lib/carousel.mjs` first. Slide
+names are file names: letters, numbers and hyphens.
 - `<ol>` markers (write "1." in the text).
 - Images or fonts by URL (embed them as data URLs; `brandKit` does this).
 - Class names that clash with the page's own (`.board`, `.cell`, `.cap`, `.page-note`, `#out`, `#all`).

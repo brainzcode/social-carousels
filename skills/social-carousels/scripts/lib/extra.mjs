@@ -2,6 +2,8 @@
 // crops, a brand lockup, an LED dot-matrix font, an Example badge) so the systems don't each re-type it. Same export
 // rules as carousel.mjs: crops are background images with background-size (html2canvas ignores object-fit), svgs sit
 // inside positioned divs, shadows are layers.
+// markHtml, style and extra are markup written in build.mjs and are used as written; plain text is escaped.
+import { esc } from './carousel.mjs';
 
 // A photo crop: `src` is a data URL; `pos` the background-position; `zoom` the background width as % of the box.
 export const crop = (src, { x, y, w, h, pos = '50% 50%', zoom = 100, radius = 0, style = '' }) =>
@@ -9,7 +11,7 @@ export const crop = (src, { x, y, w, h, pos = '50% 50%', zoom = 100, radius = 0,
 
 // Brand lockup: the mark (kit.mark(size, square, glyph)) and the wordmark or the address.
 export const lockup = (markHtml, text, color, extra = '') =>
-  `<div class="lku" style="color:${color};${extra}">${markHtml}<span>${text}</span></div>`;
+  `<div class="lku" style="color:${color};${extra}">${markHtml}<span>${esc(text)}</span></div>`;
 
 // "Example" badge, for any made-up answer, name or figure shown on a slide.
 export const example = (fill, color, extra = '') => `<span class="exb" style="background:${fill};color:${color};${extra}">Example</span>`;

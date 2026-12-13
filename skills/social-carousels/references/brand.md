@@ -29,9 +29,9 @@ it by looking in its own folder, then the folders above.
 | Field | What it does |
 |---|---|
 | `name`, `website` | the top bar, the footer lockup, and words the alt check skips |
-| `logo` | an SVG or PNG beside brand.json; without one, the mark is the name's first letter on a rounded square |
+| `logo` | an SVG or PNG beside brand.json or in a folder under it (paths can't leave the project); without one, the mark is the name's first letter on a rounded square |
 | `colors` | `ink` (dark text), `paper` (light ground), `accent`, `accentInk` (text on the accent), `shadow` (the default color of hard offset shadows; `sh()`, `swipe()`, `tag()` and `inputBar()` take another where it would vanish). Add any others the brand uses; every carousel reads them as `C.name` |
-| `fonts` | font files beside brand.json, embedded into the page so both exports match on any computer. Without them the slides use the computer's own fonts, which differ between Mac, Windows and Linux. Fonts with an open license (Google Fonts) are fine to download; ask the person first |
+| `fonts` | font files beside brand.json or in a folder under it, embedded into the page so both exports match on any computer. Without them the slides use the computer's own fonts, which differ between Mac, Windows and Linux. Fonts with an open license (Google Fonts) are fine to download; ask the person first |
 | `display`, `serif` | which families the headline and the one-phrase italic use |
 | `copy.language` | the language and spelling to write in (`en-US`, `en-GB`, `fr`…). Scripts don't check spelling; you write and read in this language |
 | `copy.banned` | words this brand never uses, on top of the built-in list (`useDefaults: false` turns the built-in list off) |
