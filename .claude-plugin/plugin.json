@@ -1,5 +1,6 @@
 {
   "name": "social-carousels",
+  "version": "0.1.1",
   "description": "Make social media carousels for a brand, check them, and export every platform's format with captions and alt text.",
   "author": {
     "name": "bintelbot",
@@ -14,13 +15,5 @@
     "linkedin",
     "tiktok",
     "social-media"
-  ],
-  "network": {
-    "hosts": [
-      "cdnjs.cloudflare.com",
-      "api.toapis.com",
-      "huggingface.co",
-      "github.com"
-    ]
-  }
+  ]
 }

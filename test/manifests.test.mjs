@@ -5,12 +5,13 @@ import { readFileSync } from 'node:fs';
 
 const json = p => JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
 
-test('npm and Codex plugin versions match', () => {
+test('npm, Claude and Codex plugin versions match', () => {
   assert.equal(json('.codex-plugin/plugin.json').version, json('package.json').version);
+  assert.equal(json('.claude-plugin/plugin.json').version, json('package.json').version);
 });
 
-test('the Claude plugin has no version, so installs follow the repository', () => {
-  assert.equal(json('.claude-plugin/plugin.json').version, undefined);
+test('the Claude plugin manifest has only fields Claude Code reads', () => {
+  assert.equal(json('.claude-plugin/plugin.json').network, undefined);
 });
 
 test('every manifest names the same skill and the same home page', () => {

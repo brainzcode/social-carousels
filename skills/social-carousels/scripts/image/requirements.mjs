@@ -56,8 +56,8 @@ This computer:`);
     let mflux = false; try { execFileSync(py.bin, ['-c', 'import mflux.models.ideogram4_6']); mflux = true; } catch {}
     ok(mflux, `mflux with Ideogram 4.6 in that Python${mflux ? '' : ' (not installed; set IDEOGEN_PYTHON to the environment that has it)'}`);
   }
-  const token = process.env.HF_TOKEN || existsSync(join(os.homedir(), '.cache', 'huggingface', 'token'));
-  ok(weights ? true : !!token, `Hugging Face token${weights ? ' (not needed: weights present)' : token ? '' : ' (needed for the download)'}`);
+  // The token itself is never read: the person checks it with Hugging Face's own command.
+  ok(weights ? true : null, `Hugging Face sign-in${weights ? ' (not needed: weights present)' : ': needed for the download; `hf auth whoami` shows whether you are signed in'}`);
 } else if (route === 'toapis') {
   console.log(`toapis.com: what it needs (checked 13 December 2026)
 
