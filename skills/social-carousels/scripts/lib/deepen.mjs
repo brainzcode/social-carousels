@@ -18,10 +18,11 @@ export function deepenFactory() {
     let mask = new Float32Array(W * H);
     for (let i = 0; i < W * H; i++) {
       const [h, s, v] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
-      // Same hue as the backdrop, clearly colored (not grey or white), and not near-black: backdrop, shading or shadow.
+      // Backdrop, its shading and the shadows cast on it: the backdrop's hue and about its saturation (shadows keep both
+      // and only lose brightness). A white subject's warm reflection is too pale, and skin on a coral or tangerine ground
+      // differs in hue or saturation, so both stay as they were.
       const hueOk = Math.max(0, Math.min(1, (tol - hueGap(h, bh)) / (tol * 0.35)));
-      // Only clearly colored pixels count: a white subject's warm reflection of the backdrop stays as it was.
-      const satOk = Math.max(0, Math.min(1, (s - bs * 0.5) / (bs * 0.2 + 1e-6)));
+      const satOk = Math.max(0, Math.min(1, (s - bs * 0.62) / (bs * 0.15 + 1e-6)));
       mask[i] = bs < 0.15 ? 0 : hueOk * satOk * (v > 0.08 ? 1 : 0);
     }
     const k = []; let sum = 0; for (let i = -9; i <= 9; i++) { k.push(Math.exp(-0.5 * (i / 3) ** 2)); sum += k[k.length - 1]; }
@@ -36,9 +37,14 @@ export function deepenFactory() {
     for (let i = 0; i < W * H; i++) soft[i] = Math.max(soft[i], mask[i]);
     mask = soft;
     const out = new Uint8ClampedArray(data.length);
-    let share = 0;
+    let share = 0, skin = 0, skinHit = 0;
     for (let i = 0; i < W * H; i++) {
       const m = 1 - mask[i] * (1 - factor); share += mask[i];
+      // Skin tones (any complexion: warm hue, moderate saturation, not dark) that this run darkened, for a warning.
+      const [h, sat, val] = hsv(data[i * 4], data[i * 4 + 1], data[i * 4 + 2]);
+      // Pixels that look like the backdrop itself (a coral ground is skin-toned too) don't count.
+      const backdropLike = hueGap(h, bh) < 6 && Math.abs(sat - bs) < 0.1;
+      if (h >= 5 && h <= 45 && sat >= 0.15 && sat <= 0.62 && val >= 0.3 && !backdropLike) { skin++; if (mask[i] > 0.5) skinHit++; }
       out[i * 4] = data[i * 4] * m; out[i * 4 + 1] = data[i * 4 + 1] * m; out[i * 4 + 2] = data[i * 4 + 2] * m; out[i * 4 + 3] = 255;
     }
     const nb = [[], [], []];
@@ -46,7 +52,9 @@ export function deepenFactory() {
       const i = (y * W + x) * 4; nb[0].push(out[i]); nb[1].push(out[i + 1]); nb[2].push(out[i + 2]);
     }
     const hex = v => '#' + v.map(n => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase();
-    return { before: hex(bg), after: hex(nb.map(median)), share: share / (W * H), out };
+    // A coral, peach or tan ground is itself skin-toned, so its shading can't be told from a face by color alone.
+    const skinToneGround = bh >= 0 && bh <= 50 && bs >= 0.15 && bs <= 0.7;
+    return { before: hex(bg), after: hex(nb.map(median)), share: share / (W * H), out, skinShare: skin ? skinHit / skin : 0, skinPixels: skin / (W * H), skinToneGround };
   }
   return { deepen, hsv };
 }

@@ -15,6 +15,36 @@ const MIME = { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', webp: 'i
   woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf' };
 export const dataUrl = file => `data:${MIME[file.split('.').pop().toLowerCase()] ?? 'application/octet-stream'};base64,${readFileSync(file).toString('base64')}`;
 
+// An SVG file as a data URL whose root element states width and height (from its viewBox when it has none).
+export function svgWithSize(file) {
+  let t = readFileSync(file, 'utf8');
+  const root = t.match(/<svg\b[^>]*>/)?.[0];
+  const vb = root?.match(/viewBox="[\d.\-]+[\s,]+[\d.\-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/);
+  if (root && vb && !/\swidth="/.test(root) && !/\sheight="/.test(root)) t = t.replace(root, root.replace(/^<svg/, `<svg width="${vb[1]}" height="${vb[2]}"`));
+  return `data:image/svg+xml;base64,${Buffer.from(t).toString('base64')}`;
+}
+
+// Width / height of an image file: an SVG's width and height or viewBox, a PNG's header, a JPEG's frame. 1 if unknown.
+export function imageAspect(file) {
+  const buf = readFileSync(file);
+  if (/\.svg$/i.test(file)) {
+    const t = buf.toString('utf8'), num = n => parseFloat(n);
+    const w = t.match(/<svg[^>]*\swidth="([\d.]+)/)?.[1], h = t.match(/<svg[^>]*\sheight="([\d.]+)/)?.[1];
+    if (w && h) return num(w) / num(h);
+    const vb = t.match(/viewBox="[\d.\-]+[\s,]+[\d.\-]+[\s,]+([\d.]+)[\s,]+([\d.]+)"/);
+    return vb ? num(vb[1]) / num(vb[2]) : 1;
+  }
+  if (buf.readUInt32BE(0) === 0x89504e47) return buf.readUInt32BE(16) / buf.readUInt32BE(20);
+  if (buf[0] === 0xff && buf[1] === 0xd8) {
+    for (let i = 2; i < buf.length - 9;) {
+      const marker = buf[i + 1], len = buf.readUInt16BE(i + 2);
+      if (marker >= 0xc0 && marker <= 0xc3) return buf.readUInt16BE(i + 7) / buf.readUInt16BE(i + 5);
+      i += 2 + len;
+    }
+  }
+  return 1;
+}
+
 // The brand file sits in the carousel folder or any folder above it (usually the folder that holds all carousels).
 export function findBrand(dir) {
   let d = resolve(dir);
@@ -33,12 +63,16 @@ export function brandKit(dir) {
   const brand = JSON.parse(readFileSync(file, 'utf8'));
   const C = { ink: '#111111', paper: '#FFFFFF', accent: '#FF5436', accentInk: '#111111', shadow: '#111111', ...brand.colors };
   const logoFile = brand.logo ? join(base, brand.logo) : null;
-  const logoUrl = logoFile && existsSync(logoFile) ? dataUrl(logoFile) : null;
+  // An SVG logo with only a viewBox has no intrinsic size, and the export button then draws a zoomed-in corner of it,
+  // so its own width and height are written in from the viewBox.
+  const logoUrl = logoFile && existsSync(logoFile) ? (/\.svg$/i.test(logoFile) ? svgWithSize(logoFile) : dataUrl(logoFile)) : null;
+  const logoAspect = logoUrl ? imageAspect(logoFile) : 1;
   const initial = (brand.name ?? '?').trim()[0]?.toUpperCase() ?? '?';
   // The mark: the brand's own logo file, or a monogram square when there is none.
-  // A logo is a background image sized to fit (html2canvas ignores object-fit, so an <img> would stretch).
+  // A logo is an <img> at the lockup's height and its own width (read from the file), so a wordmark stays legible and
+  // both exports draw it the same (the export button mishandles object-fit and SVG backgrounds).
   const mark = (size, square = C.accent, glyph = C.accentInk) => logoUrl
-    ? `<span style="display:block;width:${size}px;height:${size}px;background:url('${logoUrl}') center / contain no-repeat"></span>`
+    ? `<img src="${logoUrl}" width="${Math.round(size * Math.min(5, logoAspect))}" height="${size}" alt="" style="display:block">`
     : `<svg viewBox="0 0 34 34" width="${size}" height="${size}" aria-hidden="true"><rect width="34" height="34" rx="8" fill="${square}"/><text x="17" y="24" text-anchor="middle" font-family="${brand.display || 'Arial'}" font-weight="700" font-size="20" fill="${glyph}">${initial}</text></svg>`;
   const top = (color, square, glyph) => `<div class="top" style="color:${color}"><span class="brand"><span class="m">${mark(44, square, glyph)}</span>${brand.name}</span><span class="url">${brand.website ?? ''}</span></div>`;
   const fontCss = (brand.fonts ?? []).map(f => {

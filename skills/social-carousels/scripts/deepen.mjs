@@ -11,7 +11,7 @@
 // images/ folder (that is where build.mjs reads grounds.json). A factor of 1 changes nothing and only records the
 // ground, for a picture you don't need to deepen.
 //
-// Run: node deepen.mjs <picture> <out.jpg> <factor> [hue tolerance in degrees, default 24]
+// Run: node deepen.mjs <picture> <out.jpg> <factor> [hue tolerance in degrees, default 16]
 //      e.g. node deepen.mjs images/originals/hook-1.png images/hook.jpg 0.85
 // Factors from 0.8 to 0.95 keep the backdrop recognisably its color; below about 0.7 it turns into a different color.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
@@ -20,8 +20,8 @@ import { launch, pixelPage, dataUrlOf, bytesOf } from './lib/browser.mjs';
 import { deepenFactory } from './lib/deepen.mjs';
 
 const [src, dest, f, t] = process.argv.slice(2);
-if (!src || !dest || !f) { console.error('usage: node deepen.mjs <picture> <out.jpg> <factor 0.5-1> [hue tolerance, default 24]'); process.exit(1); }
-const factor = Number(f), tol = Number(t ?? 24);
+if (!src || !dest || !f) { console.error('usage: node deepen.mjs <picture> <out.jpg> <factor 0.5-1> [hue tolerance, default 16]'); process.exit(1); }
+const factor = Number(f), tol = Number(t ?? 16);
 if (!(factor > 0 && factor <= 1)) { console.error('factor must be above 0 and at most 1'); process.exit(1); }
 if (basename(dirname(resolve(dest))) !== 'images') console.warn(`note: ${dest} is not in an images/ folder, so build.mjs won't read the grounds.json written beside it`);
 
@@ -37,7 +37,7 @@ const res = await page.evaluate(async ({ src, factor, tol }) => {
   const cropped = Math.abs(img.naturalWidth / img.naturalHeight - W / H) > 0.01;
   const r = window.__deep.deepen(g.getImageData(0, 0, W, H).data, W, H, factor, tol);
   g.putImageData(new ImageData(r.out, W, H), 0, 0);
-  return { url: px.url(c, 'image/jpeg', 0.9), before: r.before, after: r.after, share: r.share, cropped, size: [img.naturalWidth, img.naturalHeight] };
+  return { url: px.url(c, 'image/jpeg', 0.9), before: r.before, after: r.after, share: r.share, cropped, size: [img.naturalWidth, img.naturalHeight], skinShare: r.skinShare, skinPixels: r.skinPixels, skinToneGround: r.skinToneGround };
 }, { src: dataUrlOf(resolve(src)), factor, tol });
 await browser.close();
 writeFileSync(resolve(dest), bytesOf(res.url));
@@ -46,3 +46,5 @@ const gj = existsSync(grounds) ? JSON.parse(readFileSync(grounds, 'utf8')) : {};
 gj[basename(dest).replace(/\.[^.]+$/, '')] = res.after;
 writeFileSync(grounds, JSON.stringify(gj, null, 2));
 console.log(`${basename(src)}${res.cropped ? ` (${res.size.join('x')}, cropped to 4:5)` : ''}: backdrop ${res.before} -> ${res.after}, ${(res.share * 100).toFixed(0)}% of pixels deepened -> ${dest}`);
+if (res.skinToneGround) console.warn('note: this backdrop is close to skin tones, so faces and hands can\'t be told from it by color. If there is a person in the picture, compare their face and hands with the original at full size.');
+else if (res.skinPixels > 0.01 && res.skinShare > 0.1) console.warn(`warning: ${(res.skinShare * 100).toFixed(0)}% of skin-toned pixels were darkened too. If there is a person in the picture, look at their face and hands; if they changed, use a darker text color instead, or a lower hue tolerance.`);

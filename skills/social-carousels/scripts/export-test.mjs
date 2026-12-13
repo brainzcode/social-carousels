@@ -2,8 +2,10 @@
 // what it makes, and compares each slide with the Chrome render in <carousel>/preview/ (run render.mjs first). The
 // button loads html2canvas from cdnjs, so this needs an internet connection.
 // Run: node export-test.mjs <carousel folder> [outDir]   (default outDir: <carousel>/export-test)
-// Text anti-aliasing differs a little between the two paths; a slide where more than 3% of pixels differ clearly
-// (summed RGB difference over 40) is flagged for a person to look at, and so is a page error.
+// Text anti-aliasing differs a little between the two paths (about 1% of pixels). A slide where more than 3% differ
+// clearly (summed RGB difference over 40) is flagged, and so is a page error. Each slide also gets diff-<name>.png: the
+// slide faded with the differing pixels in red. Look at every one; a logo or icon drawn wrong is small enough to pass
+// the 3% line, and shows as a solid red patch rather than thin red text edges.
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -31,12 +33,24 @@ for (const i of imgs) {
       const px = window.__px, [ia, ib] = [await px.load(a), await px.load(b)];
       if (ia.naturalWidth !== ib.naturalWidth || ia.naturalHeight !== ib.naturalHeight) return -1;
       const da = px.pixels(px.draw(ia, ia.naturalWidth, ia.naturalHeight)), db = px.pixels(px.draw(ib, ib.naturalWidth, ib.naturalHeight));
+      // Share of clearly different pixels, and a picture of where they are: the slide faded, changed pixels in red. A
+      // small element drawn wrong (a logo, an icon) hardly moves the share, so look at the picture.
+      const W = ia.naturalWidth, H = ia.naturalHeight, out = new Uint8ClampedArray(da.length);
       let n = 0;
-      for (let k = 0; k < da.length; k += 4) if (Math.abs(da[k] - db[k]) + Math.abs(da[k + 1] - db[k + 1]) + Math.abs(da[k + 2] - db[k + 2]) > 40) n++;
-      return n / (da.length / 4);
+      for (let k = 0; k < da.length; k += 4) {
+        const d = Math.abs(da[k] - db[k]) + Math.abs(da[k + 1] - db[k + 1]) + Math.abs(da[k + 2] - db[k + 2]) > 40;
+        if (d) n++;
+        const g = (db[k] + db[k + 1] + db[k + 2]) / 3 * 0.35 + 165;
+        out[k] = d ? 230 : g; out[k + 1] = d ? 20 : g; out[k + 2] = d ? 40 : g; out[k + 3] = 255;
+      }
+      return { share: n / (W * H), diff: px.url(px.fromRGBA(out, W, H)) };
     }, { a: i.src, b: dataUrlOf(ref) });
     if (share < 0) { note = 'size differs from the Chrome render  << look at it'; flagged++; }
-    else { const bad = share > 0.03; if (bad) flagged++; note = `${(share * 100).toFixed(2)}% of pixels differ from the Chrome render${bad ? '  << look at it' : ''}`; }
+    else {
+      const bad = share.share > 0.03; if (bad) flagged++;
+      writeFileSync(join(outDir, `diff-${i.name}`), bytesOf(share.diff));
+      note = `${(share.share * 100).toFixed(2)}% of pixels differ from the Chrome render (diff-${i.name})${bad ? '  << look at it' : ''}`;
+    }
   }
   console.log(`${i.name} ${i.w}x${i.h}  ${note}`);
 }

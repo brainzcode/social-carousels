@@ -34,3 +34,13 @@ test('a factor of 1 changes nothing and still reports the ground', () => {
   assert.deepEqual(px(r.out, 20, 20), px(src, 20, 20));
   assert.equal(r.after, '#FCCF59');
 });
+
+test('a face on a coral ground keeps its color, and nothing warns', () => {
+  const d = new Uint8ClampedArray(W * H * 4);
+  for (let i = 0; i < W * H; i++) d.set([246, 137, 130, 255], i * 4);                                  // coral
+  for (let y = 100; y < 180; y++) for (let x = 70; x < 130; x++) d.set([222, 175, 148, 255], (y * W + x) * 4); // skin
+  const r = deepen(d, W, H, 0.8, 16);
+  assert.deepEqual(px(r.out, 100, 140), [222, 175, 148]);
+  assert.ok(r.skinShare < 0.1, `skinShare ${r.skinShare}`);
+  assert.ok(lum(px(r.out, 10, 10)) < lum([246, 137, 130]) * 0.85, 'the coral darkens');
+});

@@ -22,6 +22,9 @@ copy checks, and four picture routes.
 Node 18+ and Playwright with Chrome. If a script says Playwright is missing, tell the person what it needs and ask
 before installing: `npm install --prefix <skill>/scripts` (playwright-core, about 10 MB, drives their installed Chrome).
 If another project on the machine already has Playwright, `PLAYWRIGHT_FROM=<that project>` reuses it with no install.
+Installed as a Claude Code plugin, the skill lives in a plugin cache that each update replaces, so a Playwright
+installed into it is lost; installing it in the person's project (`npm install playwright-core` there) or using
+`PLAYWRIGHT_FROM` survives updates.
 Without code tools (a chat app), build `carousel.html` the same way and the person exports PNGs with its own button.
 
 ## Two gates
