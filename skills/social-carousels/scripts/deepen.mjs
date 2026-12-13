@@ -1,7 +1,7 @@
 // Deepens a picture's flat backdrop so text on it passes contrast, leaving the subject, its shadow and the grain as
-// they were. The backdrop colour is the median of a band near the top; every pixel close to that colour is multiplied
+// they were. The backdrop color is the median of a band near the top; every pixel close to that color is multiplied
 // by `factor` (hue and grain kept), through a feathered mask so edges don't halo. The carousel's images/grounds.json
-// records the new backdrop colour under the picture's name, so slides can use it as their ground.
+// records the new backdrop color under the picture's name, so slides can use it as their ground.
 //
 // Run: node deepen.mjs <picture> <out.jpg> <factor> [tolerance]     e.g. node deepen.mjs images/originals/hook-1.png images/hook.jpg 0.85
 // The picture is resized to 1080 x 1350 if it isn't already. Keep the untouched original; write the deepened copy.

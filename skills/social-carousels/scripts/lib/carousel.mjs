@@ -27,7 +27,7 @@ export function findBrand(dir) {
   }
 }
 
-// Everything a build needs from the brand: colours, the logo mark, the top bar, fonts as CSS, and an image loader.
+// Everything a build needs from the brand: colors, the logo mark, the top bar, fonts as CSS, and an image loader.
 export function brandKit(dir) {
   const file = findBrand(dir), base = dirname(file);
   const brand = JSON.parse(readFileSync(file, 'utf8'));
@@ -38,7 +38,7 @@ export function brandKit(dir) {
   // The mark: the brand's own logo file, or a monogram square when there is none.
   const mark = (size, square = C.accent, glyph = C.accentInk) => logoUrl
     ? `<img src="${logoUrl}" width="${size}" height="${size}" alt="" style="display:block;object-fit:contain">`
-    : `<svg viewBox="0 0 34 34" width="${size}" height="${size}" aria-hidden="true"><rect width="34" height="34" rx="8" fill="${square}"/><text x="17" y="24" text-anchor="middle" font-family="${brand.display ?? 'Arial'}" font-weight="700" font-size="20" fill="${glyph}">${initial}</text></svg>`;
+    : `<svg viewBox="0 0 34 34" width="${size}" height="${size}" aria-hidden="true"><rect width="34" height="34" rx="8" fill="${square}"/><text x="17" y="24" text-anchor="middle" font-family="${brand.display || 'Arial'}" font-weight="700" font-size="20" fill="${glyph}">${initial}</text></svg>`;
   const top = (color, square, glyph) => `<div class="top" style="color:${color}"><span class="brand"><span class="m">${mark(44, square, glyph)}</span>${brand.name}</span><span class="url">${brand.website ?? ''}</span></div>`;
   const fontCss = (brand.fonts ?? []).map(f => {
     const p = join(base, f.file);
@@ -51,19 +51,24 @@ export function brandKit(dir) {
   return { brand, C, mark, top, fontCss, grounds, img };
 }
 
-// A hard offset shadow layer for the element that follows it inside the same positioned wrapper.
-export const sh = (radius, offset = 9) => `<i class="sh" style="border-radius:${radius};left:${offset}px;top:${offset}px;right:-${offset}px;bottom:-${offset}px"></i>`;
+// A hard offset shadow layer for the element that follows it inside the same positioned wrapper. Its color is the
+// brand's `shadow` unless one is given; pick one that differs from both the element and the ground behind it.
+export const sh = (radius, offset = 9, color = '') => `<i class="sh" style="border-radius:${radius};left:${offset}px;top:${offset}px;right:-${offset}px;bottom:-${offset}px${color ? `;background:${color}` : ''}"></i>`;
 
 // Swipe button; `icon` is a small inline svg (the carousel's recurring object), or '' for none.
-export const swipe = (fill, text, iconSvg = '', label = 'Swipe →') => `<div class="swipew">${sh('999px', 6)}<div class="swipe" style="background:${fill};color:${text}">${iconSvg ? `<span class="sp">${iconSvg}</span>` : ''}<span>${label}</span></div></div>`;
+export const swipe = (fill, text, iconSvg = '', label = 'Swipe →', shadow = '') => `<div class="swipew">${sh('999px', 6, shadow)}<div class="swipe" style="background:${fill};color:${text}">${iconSvg ? `<span class="sp">${iconSvg}</span>` : ''}<span>${label}</span></div></div>`;
 
 // Name-tag highlight behind one phrase.
-export const tag = (text, fill, color) => `<span class="tagw">${sh('8px')}<span class="tag" style="background:${fill};color:${color}">${text}</span></span>`;
+export const tag = (text, fill, color, shadow = '') => `<span class="tagw">${sh('8px', 9, shadow)}<span class="tag" style="background:${fill};color:${color}">${text}</span></span>`;
 
 // Hand-drawn highlight devices. Each is an svg layer inside the word's own inline-block box (behind the text for the
-// marker and the circle, over it for the strike).
+// marker and the circle, over it for the strike). The box can't break across lines, so highlight a short phrase
+// (one to three words) or wrap each word separately.
+// highlight(word, svgInner, viewBox, box, { front, style }) makes a new device for a carousel's own system:
+// e.g. highlight('Saturday', '<path d="M2 30h196" stroke="#0E4B50" stroke-width="6"/>', '0 0 200 40', 'left:0;right:0;top:70%;height:30%').
 const layer = (inner, viewBox, box, front = false) => `<span class="hla" style="${box};z-index:${front ? 1 : -1}"><svg viewBox="${viewBox}" width="100%" height="100%" preserveAspectRatio="none" aria-hidden="true">${inner}</svg></span>`;
 const wrap = (word, art, style = '') => `<span class="hlw" style="${style}">${art}${word}</span>`;
+export const highlight = (word, inner, viewBox, box, { front = false, style = '' } = {}) => wrap(word, layer(inner, viewBox, box, front), style);
 export const strike = (word, color) => wrap(word, layer(`<path d="M3 23c46-5 120-9 194-6" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"/>`, '0 0 200 40', 'left:-3%;right:-3%;top:-12%;height:44%', true));
 export const marker = (word, fill, color) => wrap(word, layer(`<path d="M2 9c40-4 120-6 196-3l-1 26c-70 3-140 4-194 2z" fill="${fill}"/>`, '0 0 200 40', 'left:-2%;right:-2%;top:-6%;height:118%'), `color:${color}`);
 export const circled = (word, color) => wrap(word, layer(`<path d="M18 22C30 6 150 2 186 14c16 6 12 18-8 22-50 9-150 7-168-4-10-6-4-15 14-19 30-6 90-8 130-5" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round"/>`, '0 0 200 44', 'left:-9%;right:-9%;top:-14%;height:132%'));
@@ -90,7 +95,7 @@ export const doodle = (name, x, y, size, color, rot = 0) => `<div class="dd" sty
 export const icon = (name, size, color, width = 1.8) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[name]}</svg>`;
 
 // Input-bar call to action: an address field and a button.
-export const inputBar = (address, action, top, { fill, text, field = '#FFFFFF', fieldText = '#111111' }) => `<div class="ibw" style="top:${top}px">${sh('16px')}<div class="ib" style="background:${field}"><span class="ib-a" style="color:${fieldText}">${address}</span><span class="ib-b" style="background:${fill};color:${text}">${action}</span></div></div>`;
+export const inputBar = (address, action, top, { fill, text, field = '#FFFFFF', fieldText = '#111111', shadow = '' }) => `<div class="ibw" style="top:${top}px">${sh('16px', 9, shadow)}<div class="ib" style="background:${field}"><span class="ib-a" style="color:${fieldText}">${address}</span><span class="ib-b" style="background:${fill};color:${text}">${action}</span></div></div>`;
 
 // Page and slide CSS. `kit` is brandKit(dir); `display` and `serif` are the brand's font families.
 export const baseCss = kit => {

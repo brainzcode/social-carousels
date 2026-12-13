@@ -3,7 +3,7 @@ mflux port pinned at felix-ab/mflux@9bd12de). Setup and requirements: references
 folder holding the downloaded weights (default ~/models/Ideogram-4.6-dev).
 
 Part of the social-carousels skill (MIT). use_chunked_loading() adapts the fork's own weight loader (mflux, MIT).
-The model weights are under Ideogram's own licence, not this one: read it before any business use.
+The model weights are under Ideogram's own license, not this one: read it before any business use.
 
 Examples:
   ideogen "a lighthouse at dusk" -o out.png --size landscape

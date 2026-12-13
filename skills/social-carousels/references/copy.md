@@ -18,7 +18,8 @@ Patterns from looking at the best-performing slideshows and carousels on TikTok 
 
 - Like a person talking: sentence case, short sentences, a little humour where it fits.
 - One idea per slide. About 25 words.
-- The last slide carries one offer and one call to action, saying exactly what happens when they tap.
+- The last slide carries one offer and one call to action, in the brief's own terms. Don't add details the brief
+  doesn't give (a discount, a response time, what happens after booking); ask, or leave them out.
 
 ## The description (the lead caption)
 
@@ -35,7 +36,9 @@ Patterns from looking at the best-performing slideshows and carousels on TikTok 
 ## The follow-up comment
 
 Posted from the brand's account within a minute of publishing, and pinned on Instagram and TikTok. It adds something
-the post doesn't have: the exact question to try, a source, or a tip. It ends with a question. Links are clickable in
+the post doesn't have: the exact question to try, a source the person named, or a tip that follows from the brief's
+facts. With only a few facts, a self-check the reader can do today works ("Squeeze your brakes: do they reach the
+bar?"). Never invent a statistic or a source to fill it. It ends with a question. Links are clickable in
 comments on Facebook, LinkedIn, X and Threads, not on Instagram or TikTok.
 
 A comment-keyword offer ("comment WORD and we'll send you…") multiplies comments, but only use it if someone, or an
@@ -54,7 +57,7 @@ Write each in `posting.md` (`templates/posting.md` has the sections):
 | Threads | `4x5-1080x1350/` | one or two lines |
 | TikTok photo mode | `9x16-1080x1920/` | one lowercase line and 3 to 5 tags |
 | Stories, WhatsApp Status | `9x16-1080x1920/` | which slides to post (usually 1, a middle one, and the last) and where the link sticker goes |
-| Pinterest | `2x3-1000x1500/` | a title, a searchable description and the link |
+| Pinterest | `2x3-1000x1500/`, all slides as one carousel pin (or slide 1 alone as a standard pin) | a title, a searchable description and the link |
 
 ## Alt text
 

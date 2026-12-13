@@ -62,7 +62,7 @@ Then ask your agent: *"Make a carousel for my bakery's new Saturday bread class.
 
 | Route | What it needs |
 |---|---|
-| Local Ideogram 4.6 dev | An Apple-silicon Mac; about 34 GB of memory at full precision or about 20 GB in 8-bit mode (tested on 64 GB); about 35 GB of disk; a free Hugging Face account to accept Ideogram's licence and download the weights. No cost per picture. Business use only while yearly revenue is under US$1M (Ideogram's licence). |
+| Local Ideogram 4.6 dev | An Apple-silicon Mac; about 34 GB of memory at full precision or about 20 GB in 8-bit mode (tested on 64 GB); about 35 GB of disk; a free Hugging Face account to accept Ideogram's license and download the weights. No cost per picture. Business use only while yearly revenue is under US$1M (Ideogram's license). |
 | toapis.com | An account and a prepaid balance. From about $0.015 a picture (GPT Image 2 at 1K, December 2026), so a five-slide carousel costs about $0.08. |
 | Your own photos | Photos you have the rights to. |
 | Drawn in code | Nothing. Type, shapes, icons and flat illustrations. |
@@ -126,7 +126,7 @@ npm test                    # node --test test/
 
 Set `PLAYWRIGHT_FROM` to a folder whose `node_modules` has Playwright to run the scripts without installing it here.
 
-## Licence
+## License
 
 MIT for the code and the skill's text (`LICENSE`). Not covered: the example carousels in `examples/` (bintelbot's own
 posts), the bintelbot name and mark, and Ideogram's caption rulebooks (Apache-2.0, see `NOTICE`).

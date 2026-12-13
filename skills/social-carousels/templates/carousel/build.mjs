@@ -3,16 +3,16 @@
 // Build: node build.mjs   then render a storyboard: node <skill>/scripts/render.mjs . preview
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { brandKit, baseCss, writePage, sh, swipe, tag, marker, doodle, inputBar } from '__LIB__/carousel.mjs';
-import { extraCss, lockup } from '__LIB__/extra.mjs';
+import { brandKit, baseCss, writePage, sh, swipe, tag, marker, doodle, inputBar } from '../lib/carousel.mjs';
+import { extraCss, lockup } from '../lib/extra.mjs';
 
 const dir = dirname(fileURLToPath(import.meta.url));
 const kit = brandKit(dir), { C, brand } = kit;
 
-// Grounds and text colours, one flat ground per slide. Check every pair with contrast.mjs before showing the storyboard.
+// Grounds and text colors, one flat ground per slide. Check every pair with contrast.mjs before showing the storyboard.
 const G = { hook: C.accent, count: C.paper, list: C.ink, quote: C.accent, close: C.paper };
 // Footer: the mark and website bottom left, the swipe button bottom right (none on the last slide). The mark square and
-// the button take colours that stand out from this slide's ground.
+// the button take colors that stand out from this slide's ground.
 const foot = ({ text, square, glyph, pill, pillText, last = false }) =>
   `${lockup(kit.mark(40, square, glyph), brand.website, text, 'left:72px;bottom:72px')}${last ? '' : swipe(pill, pillText)}`;
 const onAccent = { text: C.accentInk, square: C.ink, glyph: C.paper, pill: C.ink, pillText: C.paper };
@@ -43,7 +43,7 @@ const slides = [
       </div>
       ${foot(onInk)}
     </div>` },
-  { name: 'quote', cap: 'A speech bubble, labelled Example', html: `
+  { name: 'quote', cap: 'A speech bubble, labeled Example', html: `
     <div class="slide" style="background:${G.quote};color:${C.accentInk}">
       <div style="position:absolute;left:72px;right:72px;top:260px">${sh('36px')}
         <div style="position:relative;background:${C.paper};color:${C.ink};border-radius:36px;padding:56px 60px;font-size:56px;font-weight:700;line-height:1.15">“The thing a customer might say, word for word.”</div>
@@ -54,7 +54,7 @@ const slides = [
   { name: 'close', cap: 'Close: the offer and one call to action', html: `
     <div class="slide" style="background:${G.close};color:${C.ink}">
       <h2 class="h" style="top:220px;font-size:100px">${tag('One offer.', C.accent, C.accentInk)} One step.</h2>
-      <p class="sub" style="top:560px;right:72px">Say exactly what happens when they tap.</p>
+      <p class="sub" style="top:560px;right:72px">One line on what happens next, in the brief’s words.</p>
       ${inputBar(brand.website, 'Book now', 760, { fill: C.accent, text: C.accentInk, field: C.ink, fieldText: C.paper })}
       ${foot({ ...onPaper, last: true })}
     </div>` },

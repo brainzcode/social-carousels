@@ -1,6 +1,6 @@
-// WCAG 2.2 contrast ratio of colour pairs. Never judge contrast by eye.
+// WCAG 2.2 contrast ratio of color pairs. Never judge contrast by eye.
 // Run: node contrast.mjs '#111111:#FFD23F:headline on sunny' '#FFFFFF:#165DD7:caption on cobalt' ...
-// Exit code 1 if any pair is under 4.5:1 (3:1 for pairs labelled "large", text 60 px and up).
+// Exit code 1 if any pair is under 4.5:1 (3:1 for pairs labeled "large", text 60 px and up).
 import { pathToFileURL } from 'node:url';
 
 export const lum = rgb => {

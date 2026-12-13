@@ -12,7 +12,7 @@
 // A new shape never crops or stretches a slide: the slide is placed whole and its own backdrop is extended to fill the
 // rest (see lib/extend.mjs). 9:16 places the slide high, leaving more room at the bottom, where TikTok and Stories put
 // their captions and buttons.
-import { mkdirSync, readdirSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, readdirSync, writeFileSync, copyFileSync, rmSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { launch, pixelPage, dataUrlOf, bytesOf } from './lib/browser.mjs';
 import { extendFactory } from './lib/extend.mjs';
@@ -24,7 +24,12 @@ if (!files.length) { console.error(`no slides in ${join(folder, source)}`); proc
 
 const out = join(folder, 'platforms');
 const dirs = { feed: '4x5-1080x1350', square: '1x1-1080x1080', tall: '9x16-1080x1920', pin: '2x3-1000x1500' };
-for (const d of Object.values(dirs)) mkdirSync(join(out, d), { recursive: true });
+// Start each folder empty of earlier slides, so a renamed or dropped slide can't be posted by mistake.
+for (const d of Object.values(dirs)) {
+  mkdirSync(join(out, d), { recursive: true });
+  for (const f of readdirSync(join(out, d))) if (/^\d.*\.png$/i.test(f)) rmSync(join(out, d, f));
+}
+for (const f of readdirSync(out)) if (/^linkedin-.*\.pdf$/.test(f)) rmSync(join(out, f));
 
 const browser = await launch();
 const page = await pixelPage(browser, { __ext: extendFactory });
@@ -52,10 +57,11 @@ await page.close();
 
 // LinkedIn document: one 1080 x 1350 page per slide.
 const doc = await browser.newPage();
-await doc.setContent(`<!doctype html><html><head><style>@page{size:1080px 1350px;margin:0}html,body{margin:0}
+await doc.setContent(`<!doctype html><html><head><style>@page{size:11.25in 14.0625in;margin:0}html,body{margin:0}
 img{display:block;width:1080px;height:1350px;break-after:page}</style></head><body>${files.map(f => `<img src="${dataUrlOf(join(folder, source, f))}">`).join('')}</body></html>`);
 await doc.evaluate(() => Promise.all([...document.images].map(i => i.decode())));
 const name = basename(folder).replace(/^\d+-/, '');
-await doc.pdf({ path: join(out, `linkedin-${name}.pdf`), width: '1080px', height: '1350px', printBackground: true, preferCSSPageSize: true });
+// 1080 x 1350 CSS pixels is 11.25 x 14.0625 inches (Chrome rounds the page height to about 1013 points).
+await doc.pdf({ path: join(out, `linkedin-${name}.pdf`), width: '11.25in', height: '14.0625in', printBackground: true });
 await browser.close();
 console.log(`${basename(folder)}: ${files.length} slides from ${source}/ -> ${out}`);

@@ -9,19 +9,20 @@ routes, contrast against picture pixels, and a file for every platform.
 
 - **Size:** 1080 x 1350 (4:5). Everything is laid out in pixels on that grid. No `vw`, `vh` or `%` font sizes.
 - **Margins:** text at least 72 px from every edge. Nothing overlaps unless it is meant to (a sticker over a photo).
-- **Words:** about 25 a slide. Headlines 84 to 112 px, body 34 to 42 px, nothing under 26 px.
-- **Ground:** one flat colour per slide (or a picture whose backdrop is one flat colour). Change the ground from slide to
+- **Words:** about 25 a slide. Headlines 84 to 112 px, body 34 to 42 px, nothing under 26 px (30 px if the square
+  1:1 version matters: it shows the slide at 80%).
+- **Ground:** one flat color per slide (or a picture whose backdrop is one flat color). Change the ground from slide to
   slide when the brand allows; bright, saturated grounds stop the scroll better than white.
-- **Contrast:** every text colour at least 4.5:1 on its ground (3:1 for text 60 px and up), calculated with
+- **Contrast:** every text color at least 4.5:1 on its ground (3:1 for text 60 px and up), calculated with
   `contrast.mjs`, never judged by eye. Text on a picture is measured against the picture's own pixels with
-  `text-contrast.mjs`, because vignettes and floors are not the colour the prompt asked for.
+  `text-contrast.mjs`, because vignettes and floors are not the color the prompt asked for.
 - **Footer:** small mark and website bottom left; a swipe cue bottom right on every slide but the last.
 - **Count:** five slides is the default. More only when each extra slide earns its place.
 
 ## Slide 1 is a purple cow
 
 A plain title card is a failure. Slide 1 is strange in a way that belongs to the topic: one big picture and one big
-line that a person in the audience recognises from their own week. Test: would someone stop on it with the sound off,
+line that a person in the audience recognizes from their own week. Test: would someone stop on it with the sound off,
 having never heard of the brand?
 
 ## Every slide a different kind
@@ -42,8 +43,11 @@ Each carousel gets its own visual system, not a recoloured template. A system is
 | Swipe cue | a pill button, a typing-dots bubble, a dog-eared page corner, a "next exit" sign tab, a rolling ball |
 | Close | a ticket, a receipt total, an input bar with a button, a mail-order coupon, an overhead road sign |
 
-Only the brand's fonts, colours and mark carry across carousels. Keep a register (a table like the one above, one row
-per carousel) in the project, and give each new carousel a system that isn't in it yet.
+Only the brand's fonts, colors and mark carry across carousels. `register.md` in the project (made by `new.mjs`) keeps
+one row per carousel; give each new carousel a system that isn't in it yet.
+
+A highlight is an inline block, so it can't break across lines: highlight one to three words, or wrap each word on its
+own. Check where a highlighted phrase lands in the render; a phrase that jumps to its own line changes the headline.
 
 ## The cast and the recurring object
 
@@ -57,11 +61,11 @@ per carousel) in the project, and give each new carousel a system that isn't in 
 
 ## Pictures in the layout
 
-- Full-bleed pictures on a flat backdrop in the slide's own colour, with the top third left empty for the headline.
+- Full-bleed pictures on a flat backdrop in the slide's own color, with the top third left empty for the headline.
   Generated pictures have no transparency, so the backdrop *is* the slide's ground.
-- After generating, set the slide's ground to the colour the picture actually came out in (sample it; `deepen.mjs`
+- After generating, set the slide's ground to the color the picture actually came out in (sample it; `deepen.mjs`
   records it in `images/grounds.json`). When text on it measures under 4.5:1, deepen the backdrop with `deepen.mjs`
-  (only backdrop-coloured pixels change; the subject keeps its colours).
+  (only backdrop-colored pixels change; the subject keeps its colors).
 - If a model paints a flat band where you asked for empty space at the bottom, scale the picture up in CSS so the band
   falls off the slide.
 - Keep the untouched originals (`images/originals/`) and list any retouch in `plan.md`. Never retouch a screenshot or a

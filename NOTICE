@@ -1,5 +1,5 @@
 social-carousels
-Copyright (c) 2026 bintelbot. MIT licence (LICENSE).
+Copyright (c) 2026 bintelbot. MIT license (LICENSE).
 
 Based on the Flyer Carousel prompt by Koladele Olaitan (@publikphigor), from his free AI design kit
 "Two prompts I design with" (https://www.publikphigor.com/gift, https://x.com/publikphigor), which he released as
@@ -12,7 +12,7 @@ Copyright Ideogram, Inc., licensed under the Apache License, Version 2.0
 to how it is used.
 
 skills/social-carousels/scripts/image/ideogen.py adapts the weight loader of mflux (https://github.com/mflux-community/mflux,
-via the felix-ab/mflux fork, MIT licence).
+via the felix-ab/mflux fork, MIT license).
 
 The line icons in skills/social-carousels/scripts/lib/carousel.mjs (ICON) and the glyph in the bintelbot mark are drawn in
 the style of, and partly adapted from, Lucide Icons (https://lucide.dev), ISC License,

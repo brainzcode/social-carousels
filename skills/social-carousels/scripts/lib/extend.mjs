@@ -1,6 +1,6 @@
 // Backdrop extension for new platform shapes. A slide is never cropped or stretched: it is placed whole and its own
-// backdrop is continued to fill the rest. The extension takes the colour of the slide's outer edge, smoothed so an
-// object touching the edge doesn't smear, easing to the edge's average colour further out.
+// backdrop is continued to fill the rest. The extension takes the color of the slide's outer edge, smoothed so an
+// object touching the edge doesn't smear, easing to the edge's average color further out.
 //
 // Where a figure is cut by the edge, its pixels are swapped for the backdrop before smoothing. The backdrop along an
 // edge is read from the outermost corners, then refined along the edge, so a floor lit in the middle carries on lit.
@@ -53,7 +53,7 @@ export function extendFactory() {
 
   const dist = (a, i, b, j) => Math.abs(a[i] - b[j]) + Math.abs(a[i + 1] - b[j + 1]) + Math.abs(a[i + 2] - b[j + 2]);
 
-  // The backdrop colour at each point of an edge line (n x 3), and which pixels are backdrop.
+  // The backdrop color at each point of an edge line (n x 3), and which pixels are backdrop.
   function backdrop(edge, n) {
     const k = Math.max(8, Math.floor(n / 40));
     const ends = [0, 1].map(side => [0, 1, 2].map(c => {

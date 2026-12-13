@@ -1,10 +1,13 @@
 // Contrast of each text block against the picture pixels actually behind it. Picture slides have vignettes, floors and
-// grain, so the colour behind a caption is not the hex the caption asked for. For every region, this reports the text
-// colour's WCAG ratio against the median pixel and against the worst 5 percent (the lightest pixels for light text,
+// grain, so the color behind a caption is not the hex the caption asked for. For every region, this reports the text
+// color's WCAG ratio against the median pixel and against the worst 5 percent (the lightest pixels for light text,
 // the darkest for dark text).
 //
+// Measure the picture itself, before any text is on it (a rendered slide contains the text, so its darkest or lightest
+// pixels would be the text's own color and every ratio would read 1:1). For a full-bleed picture at 1080 x 1350 the
+// box is the text block's place on the slide.
 // Run: node text-contrast.mjs regions.json
-// regions.json: [{ "image": "07-group-chat/preview/01-hook.png", "label": "caption", "box": [x0, y0, x1, y1],
+// regions.json: [{ "image": "07-group-chat/images/hook.jpg", "label": "caption", "box": [x0, y0, x1, y1],
 //                  "text": "#FFFFFF" }, ...]   (paths relative to regions.json; box in the image's own pixels)
 // Exit code 1 if any worst-5% ratio is under 4.5:1.
 import { readFileSync } from 'node:fs';

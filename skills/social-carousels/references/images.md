@@ -30,11 +30,11 @@ mflux.
 - **Software:** Python 3.11 or newer (3.12 tested) and mflux from the community port pinned to one commit,
   `felix-ab/mflux@9bd12ded5edc438676453c09a48f152ed20a82b1`. Official mflux support is an open pull request.
 - **Accounts:** a free Hugging Face account. The person logs in, opens
-  https://huggingface.co/ideogram-ai/Ideogram-4.6-dev, and accepts the licence (instant; Hugging Face shares their
+  https://huggingface.co/ideogram-ai/Ideogram-4.6-dev, and accepts the license (instant; Hugging Face shares their
   username and email with Ideogram). Then a read token from https://huggingface.co/settings/tokens for the download.
 - **Cost:** nothing per picture. About 20 s to load, about 35 s to read a batch's prompts, then 75 to 80 s per
   1024 x 1024 picture (about 2 minutes at 1024 x 1280) on an M4 Max.
-- **Licence:** Ideogram's Non-Commercial Model Agreement. Business use, including posts that promote a business, only
+- **License:** Ideogram's Non-Commercial Model Agreement. Business use, including posts that promote a business, only
   while total gross yearly revenue (theirs plus any company they control) is under US$1,000,000. Making pictures for an
   employer or client needs them under US$1M too, though pictures the person made themselves may be supplied to
   customers of any size. No offering the model as an API or hosted service; no training a competing model on its
@@ -47,7 +47,7 @@ them to the person or run each with their go-ahead):
 ```sh
 python3.12 -m venv ~/.venvs/ideogram                     # or: conda create -n ideogram python=3.12
 ~/.venvs/ideogram/bin/pip install "mflux @ git+https://github.com/felix-ab/mflux@9bd12ded5edc438676453c09a48f152ed20a82b1"
-# accept the licence on the model page in the browser first, then:
+# accept the license on the model page in the browser first, then:
 ~/.venvs/ideogram/bin/hf auth login                      # paste the read token
 ~/.venvs/ideogram/bin/hf download ideogram-ai/Ideogram-4.6-dev --local-dir ~/models/Ideogram-4.6-dev --exclude "magic_prompt_lora/*"
 export IDEOGEN_MODEL=~/models/Ideogram-4.6-dev           # wherever the weights went
@@ -84,7 +84,7 @@ node scripts/image/requirements.mjs ideogram             # every line should say
   "compositional_deconstruction": {
     "background": "A seamless flat #FFD23F ground and backdrop with no horizon line and no texture. The whole top third of the image is empty flat yellow.",
     "elements": [
-      { "type": "obj", "desc": "One subject, identity first, 30 to 60 words of physical detail: material, colour, shape, position." },
+      { "type": "obj", "desc": "One subject, identity first, 30 to 60 words of physical detail: material, color, shape, position." },
       { "type": "text", "text": "Exact words", "desc": "Where it sits; one typeface category and weight." }
     ]
   }
@@ -136,7 +136,7 @@ endpoint and aren't wrapped by the script; keep a character consistent by descri
 ## C. The person's own photos
 
 Ask for the files, put them in `images/`, and crop with `crop()` from `extra.mjs`. Only photos they have the rights to;
-anyone recognisable in them has agreed to appear. Screenshots are shown as they are: cropped, never edited, with the
+anyone recognizable in them has agreed to appear. Screenshots are shown as they are: cropped, never edited, with the
 place and date beside them.
 
 ## D. Drawn in code
@@ -147,7 +147,7 @@ doodles.
 
 ## Picture rules for every route
 
-- Leave the top third empty for the headline, on a flat backdrop in the slide's colour; then sample the colour it came
+- Leave the top third empty for the headline, on a flat backdrop in the slide's color; then sample the color it came
   out in and deepen it if text fails contrast (`method.md`, "Pictures in the layout").
 - Read every picture at full size before using it: spelling in any text, hands and faces, extra objects, the backdrop.
   Make another if anything is wrong.

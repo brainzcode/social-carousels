@@ -60,7 +60,7 @@ for (const j of jobs) {
   const url = await generate(j);
   const img = Buffer.from(await (await fetch(url)).arrayBuffer());
   const [w, h] = j.fit.split('x').map(Number);
-  // Fit: cover-crop to the exact size, centred (generated sizes rarely match a slide's pixels exactly).
+  // Fit: cover-crop to the exact size, centered (generated sizes rarely match a slide's pixels exactly).
   const fitted = await page.evaluate(async ({ src, w, h }) => {
     const px = window.__px, im = await px.load(src), c = px.canvas(w, h), g = c.getContext('2d');
     const s = Math.max(w / im.naturalWidth, h / im.naturalHeight);

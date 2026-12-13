@@ -24,10 +24,10 @@ if (route === 'ideogram') {
   Software   Python 3.11 or newer (3.12 tested), and the community MLX port of mflux pinned to one commit
              (felix-ab/mflux@9bd12de). Official mflux support for 4.6 is still an open pull request.
   Accounts   A free Hugging Face account. Log in, open huggingface.co/ideogram-ai/Ideogram-4.6-dev and accept the
-             licence (access is instant; Hugging Face shares your username and email with Ideogram), then create a
+             license (access is instant; Hugging Face shares your username and email with Ideogram), then create a
              read token at huggingface.co/settings/tokens for the download.
   Cost       None per picture. It runs on your computer: about 2 to 3 minutes per picture after a one-time load.
-  Licence    Ideogram's Non-Commercial Model Agreement. Business use, including posts that promote a business, is
+  License    Ideogram's Non-Commercial Model Agreement. Business use, including posts that promote a business, is
              allowed only while total gross yearly revenue (yours plus any company you control) is under US$1,000,000.
              Running it for an employer or a client needs them under US$1M too (you may still supply pictures you made
              yourself to any customer). No offering the model to others as an API or hosted service; no training a
@@ -75,7 +75,7 @@ This computer:`);
   Data       Prompts and pictures pass through ToAPIs (Jingshu Intelligent Limited, Hong Kong; terms under the law of
              the People's Republic of China) to an upstream model provider it does not name. Picture links expire after
              30 days; the script saves each picture as soon as it is ready.
-  Licence    ToAPIs says the pictures you generate belong to you; the model maker's own rules also apply.
+  License    ToAPIs says the pictures you generate belong to you; the model maker's own rules also apply.
 
 This computer:`);
   ok(!!process.env.TOAPIS_API_KEY, `TOAPIS_API_KEY ${process.env.TOAPIS_API_KEY ? 'is set' : 'is not set'}`);

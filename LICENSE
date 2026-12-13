@@ -20,7 +20,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-Not covered by this licence:
+Not covered by this license:
 - examples/: the example carousels are bintelbot's own posts, shown so you can see what the skill makes. All rights
   reserved; please don't reuse them as your own.
 - skills/social-carousels/references/ideogram-captions/: Ideogram's caption rulebooks, Apache License 2.0,
