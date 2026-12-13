@@ -6,7 +6,7 @@
 //   add --force to replace an existing copy
 import { cpSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, join, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const args = process.argv.slice(2);
@@ -41,7 +41,9 @@ for (const [agent, dir] of Object.entries(TARGETS)) {
   if (existsSync(dest) && !force) { console.log(`${agent}: ${dest} already exists, left as it is (add --force to replace it)`); continue; }
   if (existsSync(dest)) rmSync(dest, { recursive: true });
   mkdirSync(dir, { recursive: true });
-  cpSync(src, dest, { recursive: true, filter: p => !p.includes('node_modules') });
+  // Skip node_modules inside the skill only: run through npx, the package itself sits under a node_modules folder.
+  cpSync(src, dest, { recursive: true, filter: p => !relative(src, p).split(sep).includes('node_modules') });
+  if (!existsSync(join(dest, 'SKILL.md'))) { console.error(`${agent}: copying to ${dest} failed (no SKILL.md there)`); process.exit(1); }
   console.log(`${agent}: installed to ${dest}`);
 }
 console.log(`
