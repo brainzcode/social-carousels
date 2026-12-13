@@ -1,0 +1,24 @@
+{
+  "name": "social-carousels",
+  "version": "1.0.0",
+  "description": "Make social media carousels for a brand, check them, and export every platform's format with captions and alt text.",
+  "author": {
+    "name": "bintelbot",
+    "url": "https://bintelbot.com"
+  },
+  "homepage": "https://bintelbot.com/skills/social-carousels",
+  "repository": "https://github.com/brainzcode/social-carousels",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Social carousels",
+    "shortDescription": "Carousels for every platform",
+    "longDescription": "Plans five slides from one brief in a look made for that carousel, measures contrast against the actual pixels and checks alt text, then, once you approve the storyboard, exports 4:5, 1:1, 9:16 and 2:3 images and a LinkedIn PDF with a caption for each platform. Pictures come from a local Ideogram model, toapis.com, your own photos, or are drawn in code.",
+    "developerName": "bintelbot",
+    "category": "Design",
+    "capabilities": [],
+    "websiteURL": "https://bintelbot.com/skills/social-carousels",
+    "logo": "./.claude-plugin/icon.png",
+    "composerIcon": "./.claude-plugin/icon.png"
+  }
+}

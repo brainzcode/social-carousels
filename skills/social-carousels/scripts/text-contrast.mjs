@@ -9,7 +9,8 @@
 // Run: node text-contrast.mjs regions.json
 // regions.json: [{ "image": "07-group-chat/images/hook.jpg", "label": "caption", "box": [x0, y0, x1, y1],
 //                  "text": "#FFFFFF" }, ...]   (paths relative to regions.json; box in the image's own pixels)
-// Exit code 1 if any worst-5% ratio is under 4.5:1.
+// Exit code 1 if any worst-5% ratio is under 4.5:1, or under 3:1 for a region marked large (text 60 px and up):
+// "large": true, or the word "large" in its label.
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { launch, pixelPage, dataUrlOf } from './lib/browser.mjs';
@@ -19,7 +20,7 @@ const file = resolve(process.argv[2]);
 const rows = JSON.parse(readFileSync(file, 'utf8'));
 const browser = await launch();
 const page = await pixelPage(browser);
-let lowest = Infinity;
+let lowest = Infinity, failed = false;
 for (const row of rows) {
   const px = await page.evaluate(async ({ src, box }) => {
     const img = await window.__px.load(src);
@@ -35,9 +36,11 @@ for (const row of rows) {
   const median = pixels[pixels.length >> 1];
   const worst = pixels[Math.floor(pixels.length * (light ? 0.95 : 0.05))];
   const rMed = ratio(text, median), rWorst = ratio(text, worst);
+  const min = row.large || /\blarge\b/i.test(row.label ?? '') ? 3 : 4.5;
+  if (rWorst < min) failed = true;
   lowest = Math.min(lowest, rWorst);
-  console.log(`${row.image.padEnd(36)} ${(row.label ?? '').padEnd(16)} median ${rMed.toFixed(2).padStart(5)}:1  worst 5% ${rWorst.toFixed(2).padStart(5)}:1${rWorst < 4.5 ? '  << below 4.5' : ''}`);
+  console.log(`${row.image.padEnd(36)} ${(row.label ?? '').padEnd(16)} median ${rMed.toFixed(2).padStart(5)}:1  worst 5% ${rWorst.toFixed(2).padStart(5)}:1${rWorst < min ? `  << below ${min}` : ''}`);
 }
 await browser.close();
 console.log(`lowest worst-5% ratio: ${lowest.toFixed(2)}:1`);
-process.exit(lowest < 4.5 ? 1 : 0);
+process.exit(failed ? 1 : 0);

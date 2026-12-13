@@ -1,7 +1,8 @@
 // Checks that each slide's alt text (posting.md, section "## Alt text", one numbered line per slide) carries every
 // phrase the slide shows, as whole words, so alt text doesn't drift when a layout's words change. Swipe cues, page
-// counters, bare one- or two-digit numbers (slide and mile counters) and the brand's own furniture are skipped
-// (brand.json "alt.skip" adds more). Prices and other short figures with a symbol ("£45", "3x") are checked.
+// counters ("2 / 5"), single digits and the brand's own furniture are skipped; brand.json "alt.skip" adds more for the
+// brand, and a "## Alt skip" section in posting.md (one phrase per line) adds more for one carousel. Figures of two or
+// more digits and prices ("30", "£45") are checked.
 // It flags; a person fixes the alt text.
 // Run: node alt-check.mjs <carousel folder> [...more]     Exit code 1 if anything is missing.
 import { readFileSync, existsSync } from 'node:fs';
@@ -10,7 +11,7 @@ import { pathToFileURL } from 'node:url';
 import { slideFragments, sections } from './lib/text.mjs';
 import { findBrand } from './lib/carousel.mjs';
 
-const SKIP = [/^(swipe|swipe →|next|next →|keep reading →|continued →|turn over|turn the page|the end)$/i, /^\d+\s*\/\s*\d+$/, /^\d{1,2}$/,
+const SKIP = [/^(swipe|swipe →|next|next →|keep reading →|continued →|turn over|turn the page|the end)$/i, /^\d+\s*\/\s*\d+$/, /^\d$/,
   /^[a-z]$/i, /^[ivx]+\.$/i, /^example$/i, /^next:.*/i];
 // Lower case, straight quotes, a leading "1. " dropped, punctuation turned to spaces. Currency and percent signs are
 // kept as their own words, so "£45" must appear in the alt text as "£45".
@@ -19,8 +20,10 @@ export const norm = t => t.replace(/[’‘]/g, "'").replace(/[“”]/g, '"').r
 
 // Phrases on each slide that its alt line lacks: [{ slide, phrase }].
 export function missingPhrases(html, posting, extraSkip = []) {
-  const skip = t => SKIP.some(r => r.test(t)) || extraSkip.some(e => e.toLowerCase() === t.toLowerCase());
-  const altSection = sections(posting)['Alt text'] ?? '';
+  const parts = sections(posting);
+  const local = (parts['Alt skip'] ?? '').split('\n').map(l => l.replace(/^[-*]\s*/, '').trim()).filter(Boolean);
+  const skip = t => SKIP.some(r => r.test(t)) || [...extraSkip, ...local].some(e => e.toLowerCase() === t.toLowerCase());
+  const altSection = parts['Alt text'] ?? '';
   const alts = [...altSection.matchAll(/^\d+\.\s+(.+)$/gm)].map(m => ` ${norm(m[1])} `);
   const missing = [];
   slideFragments(html).forEach((frags, i) => {

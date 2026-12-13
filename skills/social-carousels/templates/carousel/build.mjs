@@ -13,8 +13,9 @@ const kit = brandKit(dir), { C, brand } = kit;
 const G = { hook: C.accent, count: C.paper, list: C.ink, quote: C.accent, close: C.paper };
 // Footer: the mark and website bottom left, the swipe button bottom right (none on the last slide). The mark square and
 // the button take colors that stand out from this slide's ground.
+// The last slide drops both: its call to action already carries the website.
 const foot = ({ text, square, glyph, pill, pillText, last = false }) =>
-  `${lockup(kit.mark(40, square, glyph), brand.website, text, 'left:72px;bottom:72px')}${last ? '' : swipe(pill, pillText)}`;
+  last ? '' : `${lockup(kit.mark(40, square, glyph), brand.website, text, 'left:72px;bottom:72px')}${swipe(pill, pillText)}`;
 const onAccent = { text: C.accentInk, square: C.ink, glyph: C.paper, pill: C.ink, pillText: C.paper };
 const onPaper = { text: C.ink, square: C.accent, glyph: C.accentInk, pill: C.ink, pillText: C.paper };
 const onInk = { text: C.paper, square: C.accent, glyph: C.accentInk, pill: C.paper, pillText: C.ink };

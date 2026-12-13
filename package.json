@@ -4,6 +4,10 @@
   "description": "An agent skill that makes social media carousels for a brand, checks them, and exports every platform's format with captions and alt text. Works in Claude Code, Codex and OpenCode.",
   "keywords": [
     "agent-skill",
+    "agent-skills",
+    "claude-skill",
+    "claude-code-plugin",
+    "codex-skill",
     "skills",
     "claude-code",
     "codex",
@@ -31,6 +35,7 @@
   "files": [
     "skills/",
     ".claude-plugin/",
+    ".codex-plugin/",
     "cli/",
     "README.md",
     "LICENSE",

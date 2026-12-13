@@ -81,8 +81,8 @@ The agent never posts anything; you do.
 
 ## Examples
 
-Sixteen carousels made with the skill for [bintelbot](https://bintelbot.com), each in its own visual system. Pictures
-are AI-generated with Ideogram 4.6 dev.
+Fifteen carousels [bintelbot](https://bintelbot.com) made with this method in December 2026, each in its own visual
+system; the skill packages the tools they were built with. Pictures are AI-generated with Ideogram 4.6 dev.
 
 ![The group chat](examples/07-group-chat.webp)
 ![Swipe right](examples/08-swipe-right.webp)

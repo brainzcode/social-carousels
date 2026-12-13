@@ -14,7 +14,7 @@ export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   let fail = false;
   for (const arg of process.argv.slice(2)) {
-    const [fg, bg, label = ''] = arg.split(':');
+    const [fg, bg, ...rest] = arg.split(':'), label = rest.join(':');   // a label may hold colons ("6:30")
     const r = ratio(hexRgb(fg), hexRgb(bg)), min = /large/i.test(label) ? 3 : 4.5;
     if (r < min) fail = true;
     console.log(`${label.padEnd(30)} ${fg} on ${bg}  ${r.toFixed(2)}:1${r < min ? `  << below ${min}` : ''}`);

@@ -28,3 +28,14 @@ test('brand furniture from brand.json is skipped', () => {
   const html = page(['<p>marigoldbikes.example</p><h2>Ride on.</h2>']);
   assert.equal(missingPhrases(html, posting(['Text: Ride on.']), ['marigoldbikes.example']).length, 0);
 });
+
+test('a two-digit figure is checked; a single digit counter is not', () => {
+  const html = page(['<p>30</p><p>minutes</p><p>3</p>']);
+  assert.deepEqual(missingPhrases(html, posting(['Text: minutes.'])).map(m => m.phrase), ['30']);
+});
+
+test('a carousel can skip its own furniture in an "Alt skip" section', () => {
+  const html = page(['<p>6:30 / 7:00</p><h2>Cup still empty.</h2>']);
+  const md = `${posting(['Text: Cup still empty.'])}\n## Alt skip\n\n- 6:30 / 7:00\n`;
+  assert.equal(missingPhrases(html, md).length, 0);
+});

@@ -51,6 +51,10 @@ Ask in one short message, only for what you can't sensibly choose yourself:
 
 ### 3. Plan and build
 
+- Type: the brand's own fonts if it has files for them. If it has none, propose one open-license pairing (a display
+  face and a body or italic face from Google Fonts), download the files into the project with the person's OK, and add
+  them to `brand.json`. Fonts that only exist on this computer (Avenir, DIN, Helvetica Neue) make the slides change on
+  another machine and in the export button.
 - Read `references/method.md`. Pick this carousel's own visual system (header, type voice, highlight device,
   recurring object, swipe cue, close), one not used by an earlier carousel in the project.
 - Fill `plan.md`: a row per slide with the picture, the exact words, the ground and the text color with its measured

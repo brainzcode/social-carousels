@@ -16,7 +16,10 @@ routes, contrast against picture pixels, and a file for every platform.
 - **Contrast:** every text color at least 4.5:1 on its ground (3:1 for text 60 px and up), calculated with
   `contrast.mjs`, never judged by eye. Text on a picture is measured against the picture's own pixels with
   `text-contrast.mjs`, because vignettes and floors are not the color the prompt asked for.
-- **Footer:** small mark and website bottom left; a swipe cue bottom right on every slide but the last.
+- **Footer:** small mark and website bottom left; a swipe cue bottom right on every slide but the last. The last
+  slide may drop the footer when its call to action already shows the website.
+- **Small furniture:** the library's swipe pill, footer lockup, top-bar address and Example badge are 26 to 28 px,
+  about 21 px in the 1:1 version. Raise them (CSS in `build.mjs`) if X or Facebook ads matter.
 - **Count:** five slides is the default. More only when each extra slide earns its place.
 
 ## Slide 1 is a purple cow
@@ -48,6 +51,8 @@ one row per carousel; give each new carousel a system that isn't in it yet.
 
 A highlight is an inline block, so it can't break across lines: highlight one to three words, or wrap each word on its
 own. Check where a highlighted phrase lands in the render; a phrase that jumps to its own line changes the headline.
+The art covers only the word's own box: a curved or rounded shape leaves the letters' corners bare, which matters when
+the text is the ground's color. Give the word a little padding or margin, and draw art that reaches past the corners.
 
 ## The cast and the recurring object
 

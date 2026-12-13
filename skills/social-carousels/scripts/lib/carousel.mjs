@@ -36,8 +36,9 @@ export function brandKit(dir) {
   const logoUrl = logoFile && existsSync(logoFile) ? dataUrl(logoFile) : null;
   const initial = (brand.name ?? '?').trim()[0]?.toUpperCase() ?? '?';
   // The mark: the brand's own logo file, or a monogram square when there is none.
+  // A logo is a background image sized to fit (html2canvas ignores object-fit, so an <img> would stretch).
   const mark = (size, square = C.accent, glyph = C.accentInk) => logoUrl
-    ? `<img src="${logoUrl}" width="${size}" height="${size}" alt="" style="display:block;object-fit:contain">`
+    ? `<span style="display:block;width:${size}px;height:${size}px;background:url('${logoUrl}') center / contain no-repeat"></span>`
     : `<svg viewBox="0 0 34 34" width="${size}" height="${size}" aria-hidden="true"><rect width="34" height="34" rx="8" fill="${square}"/><text x="17" y="24" text-anchor="middle" font-family="${brand.display || 'Arial'}" font-weight="700" font-size="20" fill="${glyph}">${initial}</text></svg>`;
   const top = (color, square, glyph) => `<div class="top" style="color:${color}"><span class="brand"><span class="m">${mark(44, square, glyph)}</span>${brand.name}</span><span class="url">${brand.website ?? ''}</span></div>`;
   const fontCss = (brand.fonts ?? []).map(f => {

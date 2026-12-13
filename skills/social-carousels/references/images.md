@@ -41,8 +41,10 @@ mflux.
   pictures. Over US$1M: sales@ideogram.ai. Full text:
   https://github.com/ideogram-oss/ideogram4.6/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL
 
-**Setup, once the person has agreed** (these are the steps behind the working install the examples were made on; give
-them to the person or run each with their go-ahead):
+**Setup, once the person has agreed.** These steps match the working install the examples were made on (Python 3.12,
+the same pinned mflux commit, the same weights), but they have not yet been run end to end on a fresh Mac; if a step
+fails, read its error with the person rather than improvising. Give them to the person or run each with their
+go-ahead:
 
 ```sh
 python3.12 -m venv ~/.venvs/ideogram                     # or: conda create -n ideogram python=3.12
@@ -128,6 +130,9 @@ node scripts/image/toapis.mjs images/originals/jobs.json         # prints the pl
 node scripts/image/toapis.mjs images/originals/jobs.json --yes   # after the person agrees to that cost
 ```
 
+Tested against a stand-in that follows ToAPIs' documented API (submit, poll, download), not yet against the live
+service: on the first real run, make one picture and check it before sending a batch.
+
 `jobs.json`: `[{ "prompt": "...", "out": "hook-1.png", "model": "gpt-image-2", "aspect": "4:5", "resolution": "1k",
 "fit": "1080x1350" }]`. The prompt can be plain text or the same JSON caption as route A (sent as text). Each picture
 gets a `.json` record beside it (model, prompt, date, AI-generated). Edits with reference pictures need ToAPIs' upload
@@ -135,9 +140,11 @@ endpoint and aren't wrapped by the script; keep a character consistent by descri
 
 ## C. The person's own photos
 
-Ask for the files, put them in `images/`, and crop with `crop()` from `extra.mjs`. Only photos they have the rights to;
-anyone recognizable in them has agreed to appear. Screenshots are shown as they are: cropped, never edited, with the
-place and date beside them.
+Ask for the files, keep the untouched copies in `images/originals/`, put the ones you use in `images/`, and crop with
+`crop()` from `extra.mjs`. Note in `plan.md` where each came from ("the owner's photo, sent 13 December") and that the
+owner confirmed the rights. Only photos they have the rights to; anyone recognizable in them has agreed to appear.
+Screenshots are shown as they are: cropped, never edited, with the place and date beside them. A crop zoomed past
+about 120% of a 1080 px photo turns soft; ask for a larger original if a slide needs a tight crop.
 
 ## D. Drawn in code
 
