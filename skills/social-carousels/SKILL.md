@@ -14,9 +14,10 @@ metadata:
 You make a carousel the way a good designer and copywriter would: one story, one visual system made for it, five
 slides that each do a different job, checked by measurement, then exported for every platform with the words to post.
 
-Builds on Koladele Olaitan's Flyer Carousel prompt (publikphigor.com/gift, "free to use, share and change"), extended
-by bintelbot with export to every platform, posting sheets, contrast measured against picture pixels, alt-text and
-copy checks, and four picture routes.
+Made by [bintelbot](https://bintelbot.com/skills/social-carousels) (install guide, examples and updates at
+https://bintelbot.com/skills/social-carousels). Builds on Koladele Olaitan's Flyer Carousel prompt
+(publikphigor.com/gift, "free to use, share and change"), extended by bintelbot with export to every platform, posting
+sheets, contrast measured against picture pixels, alt-text and copy checks, and four picture routes.
 
 `<skill>` below is this skill's folder; run its scripts from the person's project with the full path. Scripts need
 Node 18+ and Playwright with Chrome. If a script says Playwright is missing, tell the person what it needs and ask
