@@ -7,7 +7,7 @@
 // Run: node alt-check.mjs <carousel folder> [...more]     Exit code 1 if anything is missing.
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { isMain } from './lib/main.mjs';
 import { slideFragments, sections } from './lib/text.mjs';
 import { findBrand } from './lib/carousel.mjs';
 
@@ -37,7 +37,7 @@ export function missingPhrases(html, posting, extraSkip = []) {
   return missing;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isMain(import.meta.url)) {
   let total = 0;
   for (const arg of process.argv.slice(2)) {
     const dir = resolve(arg), page = join(dir, 'carousel.html'), posting = join(dir, 'posting.md');

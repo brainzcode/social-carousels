@@ -4,7 +4,7 @@
 // Run: node lint-copy.mjs <carousel folder> [...more]      Rules: brand.json "copy" (see references/brand.md).
 import { readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { isMain } from './lib/main.mjs';
 import { slideFragments } from './lib/text.mjs';
 import { findBrand } from './lib/carousel.mjs';
 
@@ -39,7 +39,7 @@ export function lint(text, rules = {}) {
   return flags;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+if (isMain(import.meta.url)) {
   let total = 0;
   for (const arg of process.argv.slice(2)) {
     const dir = resolve(arg);

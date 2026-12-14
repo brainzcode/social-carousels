@@ -1,7 +1,7 @@
 // WCAG 2.2 contrast ratio of color pairs. Never judge contrast by eye.
 // Run: node contrast.mjs '#111111:#FFD23F:headline on sunny' '#FFFFFF:#165DD7:caption on cobalt' ...
 // Exit code 1 if any pair is under 4.5:1 (3:1 for pairs labeled "large", text 60 px and up).
-import { pathToFileURL } from 'node:url';
+import { isMain } from './lib/main.mjs';
 
 export const lum = rgb => {
   const lin = c => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
@@ -11,7 +11,7 @@ export const lum = rgb => {
 export const hexRgb = h => h.replace('#', '').match(/../g).map(x => parseInt(x, 16));
 export const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMain(import.meta.url)) {
   let fail = false;
   for (const arg of process.argv.slice(2)) {
     const [fg, bg, ...rest] = arg.split(':'), label = rest.join(':');   // a label may hold colons ("6:30")
